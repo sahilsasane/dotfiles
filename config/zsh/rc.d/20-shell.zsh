@@ -22,7 +22,8 @@ if [[ "$OSTYPE" == darwin* ]]; then
   export HF_TOKEN="$(security find-generic-password -a "$USER" -s hf_token -w 2>/dev/null)"
   export WIZ_CLIENT_ID="$(security find-generic-password -a "$USER" -s wiz_client_id -w 2>/dev/null)"
   export WIZ_CLIENT_SECRET="$(security find-generic-password -a "$USER" -s wiz_client_secret -w 2>/dev/null)"
-  export WAKATIME_API_KEY="$(security find-generic-password -a "$USER" -s wakatime_api_key -w 2>/dev/null)"
+  export OPENROUTER_API_KEY="$(security find-generic-password -a "$USER" -s openrouter_api_key -w 2>/dev/null)"
+  export RUNPOD_VLLM_KEY="$(security find-generic-password -a "$USER" -s runpod_vllm_key -w 2>/dev/null)"
 fi
 export OPENAI_MODEL="${OPENAI_MODEL:-gpt-6-luna}"
 export TER_MODEL_ID="BAAI/bge-small-en-v1.5"
@@ -43,6 +44,8 @@ bindkey -M viins '^[f' forward-word
 # Ghostty sends these for Cmd+Left and Cmd+Right.
 bindkey -M viins '^A' beginning-of-line
 bindkey -M viins '^E' end-of-line
+bindkey -M viins '^P' up-line-or-history
+bindkey -M viins '^N' down-line-or-history
 
 vi-yank-to-clipboard() {
   zle vi-yank
