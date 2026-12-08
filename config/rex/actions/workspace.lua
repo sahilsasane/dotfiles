@@ -1,6 +1,3 @@
--- Repo workspaces: one session per repo with four tabs: nvim, server, claude, misc.
--- Picking a repo whose session already exists switches to it instead.
-
 local util = require("lib.util")
 local check, SHELL = util.check, util.SHELL
 local ZOXIDE = "/opt/homebrew/bin/zoxide"
@@ -10,7 +7,6 @@ local function shell(cwd, input)
 	return rex.layout.block{ flavor = SHELL, options = { cwd = cwd, initial_input = input } }
 end
 
--- Git repos you visit, most-used first, from zoxide's history.
 local function repos()
 	local result = check(rex.exec({ ZOXIDE, "query", "-l" }, { timeout = 5 }))
 	local items = {}
@@ -36,10 +32,7 @@ local function create(dir, name)
 	local created = check(rex.call("session.create", {
 		label = name,
 		initial_windows = {
-			{ window_label = "nvim", layout = shell(dir, "nvim\r") },
-			{ window_label = "server", layout = shell(dir) },
-			{ window_label = "claude", layout = shell(dir) },
-			{ window_label = "misc", layout = shell(dir) },
+			{ layout = shell(dir) },
 		},
 	}))
 	return created.session_id, created.initial_windows[1].window_id
