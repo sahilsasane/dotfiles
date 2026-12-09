@@ -47,15 +47,11 @@ return {
       -- callback once the float has closed.
       local pending
       vim.g.lazygit_on_exit_callback = function()
-        if not pending then
-          return
-        end
+        if not pending then return end
         local file, line = pending.file, pending.line
         pending = nil
         vim.cmd.edit(vim.fn.fnameescape(file))
-        if line ~= '' then
-          vim.cmd(line)
-        end
+        if line ~= '' then vim.cmd(line) end
       end
 
       function _G.dotfiles_lazygit_open(file, line)
@@ -76,8 +72,9 @@ return {
   },
 
   {
-    'sindrets/diffview.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    'dlyongemallo/diffview-plus.nvim',
+    main = 'diffview',
+    version = '*',
     cmd = {
       'DiffviewOpen',
       'DiffviewClose',
@@ -96,8 +93,15 @@ return {
       enhanced_diff_hl = true,
       use_icons = vim.g.have_nerd_font,
       view = {
-        default = { layout = 'diff2_horizontal' },
-        file_history = { layout = 'diff2_horizontal' },
+        default = { layout = 'diff1_inline' },
+        file_history = { layout = 'diff1_inline' },
+        cycle_layouts = { default = { 'diff1_inline', 'diff2_horizontal' } },
+        inline = { deletion_highlight = 'full_width' },
+      },
+      hooks = {
+        diff_buf_win_enter = function(_, winid, ctx)
+          if ctx.layout_name == 'diff1_inline' then vim.wo[winid].signcolumn = 'no' end
+        end,
       },
       file_panel = {
         win_config = {
@@ -106,6 +110,24 @@ return {
         },
       },
     },
+    config = function(_, opts)
+      require('diffview').setup(opts)
+
+      local function set_diff_colors()
+        local dark = vim.o.background == 'dark'
+        local added = dark and '#002800' or '#cfffd0'
+        vim.api.nvim_set_hl(0, 'DiffviewDiffAdd', { bg = added })
+        vim.api.nvim_set_hl(0, 'DiffviewDiffChange', { bg = added })
+        vim.api.nvim_set_hl(0, 'DiffviewDiffDelete', { bg = dark and '#3f0001' or '#f8d9d9' })
+        vim.api.nvim_set_hl(0, 'DiffviewDiffTextInline', { bg = dark and '#006000' or '#9df0a2' })
+      end
+
+      set_diff_colors()
+      vim.api.nvim_create_autocmd('ColorScheme', {
+        group = vim.api.nvim_create_augroup('DotfilesDiffviewColors', { clear = true }),
+        callback = set_diff_colors,
+      })
+    end,
   },
 
   {
