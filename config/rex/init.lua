@@ -87,7 +87,6 @@ rex.bind(PREFIX .. "ctrl+f", "session.switch")
 
 -- Workspaces and palette commands (actions/workspace.lua, actions/palette.lua)
 rex.bind(PREFIX .. "w", "workspace")
-rex.bind(PREFIX .. "t", "run_task")
 
 -- >>> md-viewer: Cmd-F binding (managed by md-viewer setup; edits are replaced) >>>
 local function md_viewer_pane(block)
