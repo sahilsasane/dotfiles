@@ -128,6 +128,7 @@ return {
       { '<leader>sh', function() Snacks.picker.help() end, desc = '[S]earch [H]elp' },
       { '<leader><leader>', function() Snacks.picker.buffers() end, desc = '[ ] Find existing buffers' },
       { '<leader>sn', function() files { cwd = vim.fn.stdpath 'config' } end, desc = '[S]earch [N]eovim files' },
+      { '<leader>nh', function() Snacks.notifier.show_history() end, desc = '[N]otification [H]istory' },
     },
     config = function(_, opts)
       require('snacks').setup(opts)

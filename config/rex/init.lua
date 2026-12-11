@@ -11,6 +11,10 @@ require("actions.extrakto")
 require("actions.workspace")
 require("actions.palette")
 
+rex.set("resume.trust.nvim", {
+	command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/sessions") },
+})
+
 -- require("vendor.copy-mode.copy-mode").setup({
 -- 	key = false, -- The existing prefix binding below opens copy mode.
 -- 	nvim = "/opt/homebrew/bin/nvim",

@@ -5,6 +5,24 @@ vim.g.have_nerd_font = true
 vim.g.enable_spider_motions = true
 vim.g.enable_git_conflict = true
 
+local rex_resume_token = vim.env.OSC7577_TOKEN
+if rex_resume_token then
+  vim.env.OSC7577_TOKEN = nil
+  vim.api.nvim_create_autocmd({ 'SessionWritePost', 'SessionLoadPost' }, {
+    desc = 'Report the current session to Rex',
+    callback = function()
+      local session = vim.v.this_session
+      if session == '' then return end
+
+      local argv = vim.tbl_map(vim.base64.encode, { 'nvim', '-S', session })
+      -- The terminal owns the TUI process, which is the parent of this process.
+      local body = ('pid=%d:time=%d:argv=%s'):format(vim.uv.os_getppid(), os.time(), table.concat(argv, ','))
+      local mac = vim.fn.sha256(body .. ':' .. rex_resume_token)
+      io.stderr:write('\27]7577;', body, ':mac=', mac, '\27\\')
+    end,
+  })
+end
+
 -- Allow trusted project-local .nvim.lua files to set project preferences.
 vim.o.exrc = true
 
