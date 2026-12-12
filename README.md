@@ -80,12 +80,10 @@ Finish setup after installation:
 
 Additional setup is manual:
 
-- Rex, Ghostty, Kitty, Karabiner-Elements, and fonts are not installed by
+- Rex, Ghostty, Kitty, and fonts are not installed by
   `Brewfile`. Rex appearance is configured in the app's Settings.
 - Build and install [Sahil Mono](fonts/sahil-mono/README.md) separately if you
   want the configured character variants in Rex. Keep Rex's Ligatures enabled.
-- The optional [Fn prefix rule](macos/karabiner/README.md) has its own
-  Karabiner installation steps.
 - Kitty's custom `tab_bar.py` is tracked but not linked by the installer.
   Link it into `~/.config/kitty` if you use the configured custom tab bar.
 - `bin/tmxp` and `bin/dsbox` remain repo-local. Link them manually if you want
@@ -112,6 +110,9 @@ instance and tenant when local context files are available.
 | `lg` / `lzd`                      | Open Lazygit or Lazydocker                                                                     |
 | `v [directory]` / `vd`            | Activate `.venv` or the supplied environment, or deactivate the current environment            |
 | `y`                               | Open Yazi and return to its selected directory                                                 |
+| `gco` / `gcb` / `gcB`             | `git switch`, `git switch -c`, and `git switch -C`                                             |
+| `gs`                              | Short Git status with branch info                                                              |
+| `dotfiles-doctor`                 | List the commands and files the shell config expects but cannot find                           |
 | `fat <file>`                      | Pick a line with fzf and open it in the editor                                                 |
 | `fcat <file>`                     | Browse a file through fzf                                                                      |
 | `tmx`                             | Attach to or create a tmux session named after the Git root or current directory               |
