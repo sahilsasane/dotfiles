@@ -13,12 +13,7 @@ def rex(session, *args, **kwargs):
 
 def fzf_env():
     config_home = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    try:
-        effective = (config_home / "dotfiles-theme/effective").read_text().strip()
-    except FileNotFoundError:
-        effective = "dark"
-    theme = "light" if effective == "light" else "dark"
-    palette = (config_home / "zsh/fzf" / f"{theme}.opts").read_text()
+    palette = (config_home / "zsh/fzf/dark.opts").read_text()
     env = os.environ.copy()
     env["FZF_DEFAULT_OPTS"] = env.get("FZF_DEFAULT_OPTS", "") + "\n" + palette
     return env
