@@ -1,14 +1,8 @@
-unset bat
-unalias git 2>/dev/null
-unfunction d 2>/dev/null
-compdef -d d 2>/dev/null
-
 alias d='docker'
 alias dv='docker volume'
 alias dn='docker network'
 alias dco='docker compose'
 alias python='python3'
-unalias vd 2>/dev/null
 alias size='du -sh -- *(DN) 2>/dev/null | sort -rh'
 alias c='clear'
 alias h='history'

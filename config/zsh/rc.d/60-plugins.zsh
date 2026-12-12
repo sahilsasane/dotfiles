@@ -16,15 +16,10 @@ bindkey -v
 
 source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
-if (( ${+widgets[autosuggest-accept]} )); then
-  bindkey -M emacs '^Y' autosuggest-accept
-  bindkey -M viins '^Y' autosuggest-accept
-fi
-
-if (( ${+widgets[autosuggest-clear]} )); then
-  bindkey -M emacs '^]' autosuggest-clear
-  bindkey -M viins '^]' autosuggest-clear
-fi
+bindkey -M emacs '^Y' autosuggest-accept
+bindkey -M viins '^Y' autosuggest-accept
+bindkey -M emacs '^]' autosuggest-clear
+bindkey -M viins '^]' autosuggest-clear
 
 source <("$HOME/.dataos/v2/bin/dataos-ctl" completion zsh)
 compdef _dataos-ctl ds

@@ -16,8 +16,6 @@ if [[ -n "${GHOSTTY_RESOURCES_DIR:-}" || -n "${KITTY_PID:-}" || "${TERM_PROGRAM:
   _dotfiles_ghostty_reset_mouse_modes() {
     emulate -L zsh
 
-    [[ -n "${GHOSTTY_RESOURCES_DIR:-}" || -n "${KITTY_PID:-}" || "${TERM_PROGRAM:-}" == "ghostty" || "${TERM_PROGRAM:-}" == "iTerm.app" ]] || return 0
-
     print -Pn "\e[?1000l\e[?1002l\e[?1003l\e[?1005l\e[?1006l\e[?1015l\e[?1007l"
   }
 
@@ -34,11 +32,8 @@ if [[ -n "${GHOSTTY_RESOURCES_DIR:-}" || -n "${KITTY_PID:-}" || "${TERM_PROGRAM:
     _dotfiles_ghostty_reset_mouse_modes
   }
 
-  typeset -ga precmd_functions chpwd_functions
-  precmd_functions=(${precmd_functions:#_dotfiles_terminal_set_title})
-  precmd_functions=(${precmd_functions:#_dotfiles_ghostty_reset_mouse_modes})
-  precmd_functions=(${precmd_functions:#_dotfiles_terminal_precmd} _dotfiles_terminal_precmd)
-  chpwd_functions=(${chpwd_functions:#_dotfiles_terminal_set_title} _dotfiles_terminal_set_title)
+  precmd_functions+=(_dotfiles_terminal_precmd)
+  chpwd_functions+=(_dotfiles_terminal_set_title)
 fi
 
 if [[ -n "${GHOSTTY_RESOURCES_DIR:-}" || "${TERM_PROGRAM:-}" == "ghostty" ]]; then

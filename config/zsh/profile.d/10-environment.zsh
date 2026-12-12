@@ -1,8 +1,4 @@
-case "$OSTYPE:$CPUTYPE" in
-  darwin*:arm64) typeset -g BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}" ;;
-  darwin*:*) typeset -g BREW_PREFIX="${HOMEBREW_PREFIX:-/usr/local}" ;;
-  *) typeset -g BREW_PREFIX="${HOMEBREW_PREFIX:-/home/linuxbrew/.linuxbrew}" ;;
-esac
+typeset -g BREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
 eval "$("$BREW_PREFIX/bin/brew" shellenv)"
 
 typeset -aU path

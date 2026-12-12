@@ -3,10 +3,8 @@ if [[ "${TERM_PROGRAM:-}" == rex ]]; then
     print -rn -- $'\e[6 q'
   }
 
-  if (( ! ${+widgets[__dotfiles_rex_cursor_beam]} )); then
-    autoload -Uz add-zle-hook-widget
-    add-zle-hook-widget line-init __dotfiles_rex_cursor_beam
-  fi
+  autoload -Uz add-zle-hook-widget
+  add-zle-hook-widget line-init __dotfiles_rex_cursor_beam
 
   __dotfiles_ignore_shift_enter() { :; }
   zle -N __dotfiles_ignore_shift_enter

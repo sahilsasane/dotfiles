@@ -41,7 +41,6 @@ if [[ -n "${TMUX:-}" ]]; then
     _dotfiles_terminal_write $'\e]133;C;cmdline='"$cmdline"$'\a'
   }
 
-  typeset -ga precmd_functions preexec_functions
-  precmd_functions=(_dotfiles_tmux_precmd ${precmd_functions:#_dotfiles_tmux_precmd})
-  preexec_functions=(_dotfiles_tmux_preexec ${preexec_functions:#_dotfiles_tmux_preexec})
+  precmd_functions=(_dotfiles_tmux_precmd $precmd_functions)
+  preexec_functions+=(_dotfiles_tmux_preexec)
 fi

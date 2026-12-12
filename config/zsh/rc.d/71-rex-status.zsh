@@ -27,7 +27,7 @@ _rex_status_precmd() {
 }
 
 add-zsh-hook preexec _rex_status_preexec
-precmd_functions=(_rex_status_precmd ${precmd_functions:#_rex_status_precmd})
+precmd_functions=(_rex_status_precmd $precmd_functions)
 
 typeset -g _BGRUN_SCRIPT='
 _rex_status_report working "$1"
