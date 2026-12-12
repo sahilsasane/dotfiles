@@ -132,6 +132,18 @@ NO_COLOR=1 history > history.txt
 NO_COLOR=1 du -sh .
 ```
 
+`rg`, `fd`, `grep`, `bat`, `eza`, `jq`, and `yq` are aliased to always print
+color, so color survives a pipe in your interactive shell. Git does the same for
+`diff` and `log` through `config/git/config`. Scripts and other programs do not
+see these aliases. When a pipe feeds a tool that needs plain text, bypass the
+alias with a backslash or `command`:
+
+```sh
+rg TODO | less
+\rg -l TODO | xargs wc -l
+files=$(command fd -e md)
+```
+
 Help and manual-page helpers resolve command aliases such as `k` to `kubectl`:
 
 ```sh

@@ -16,6 +16,9 @@
 	colorMovedWS = allow-indentation-change
 [merge]
 	conflictstyle = zdiff3
+[color]
+        diff = always
+        log = always
 [alias]
 	d = diff
 	ds = diff --staged

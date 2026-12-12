@@ -4,6 +4,7 @@ alias ls='eza -l --icons --group-directories-first --color=always'
 alias l='eza -la --git --icons --group-directories-first --color=always'
 alias la='eza -a --git --icons --group-directories-first --color=always'
 alias tre='eza --tree --git --icons --color=always'
+alias grep="${aliases[grep]/--color=auto/--color=always}"
 
 alias gco='git switch'
 alias gcb='git switch -c'
