@@ -6,7 +6,6 @@ dotfiles-doctor() {
     "$BREW_PREFIX/opt/nvm/nvm.sh"
     "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
     "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-    "$HOME/.dataos/v2/bin/dataos-ctl"
   )
 
   for item in $commands_needed; do
