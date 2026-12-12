@@ -1,5 +1,3 @@
--- Pane actions: open shells where you are, tmux-style repeat resize and move,
--- and clearing that works in floating terminals too.
 local util = require("lib.util")
 local check, TERMINAL = util.check, util.TERMINAL
 
@@ -7,7 +5,6 @@ local function shell_here(ctx)
 	return rex.layout.block({ flavor = util.SHELL, options = { cwd = util.block_cwd(ctx.block_id) } })
 end
 
--- tmux's -c "#{pane_current_path}": new panes and tabs start where you are.
 rex.action({
 	name = "split_here",
 	title = "Split Pane Here",
@@ -23,14 +20,6 @@ rex.action({
 	end,
 })
 
--- rex.action({
--- 	name = "tab_here",
--- 	title = "New Tab Here",
--- 	run = function(ctx)
--- 		check(rex.session.new_window({ layout = shell_here(ctx), focus = true }))
--- 	end,
--- })
-
 rex.action({
 	name = "floating_shell_here",
 	title = "Open Floating Shell",
@@ -43,8 +32,6 @@ rex.action({
 	end,
 })
 
--- tmux `bind -r`: the first resize enters resize mode, so hjkl keeps resizing
--- until escape, enter, or q.
 rex.action({
 	name = "resize_repeat",
 	title = "Resize Pane and Keep Resizing",
@@ -65,7 +52,6 @@ rex.action({
 	end,
 })
 
--- Send directly to the block: pane.send_key misses floating terminals.
 rex.action({
 	name = "clear_scrollback",
 	title = "Clear Scrollback and Redraw Prompt",

@@ -3,7 +3,6 @@ if [[ "${TERM_PROGRAM:-}" == rex ]]; then
     print -rn -- $'\e[6 q'
   }
 
-  # Avoid wrapping Oh My Posh's wrapper again when this file is re-sourced.
   if (( ! ${+widgets[__dotfiles_rex_cursor_beam]} )); then
     autoload -Uz add-zle-hook-widget
     add-zle-hook-widget line-init __dotfiles_rex_cursor_beam

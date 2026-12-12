@@ -28,8 +28,6 @@ if [[ -n "${KITTY_PID:-}" || -n "${KITTY_INSTALLATION_DIR:-}" ]]; then
 fi
 
 if [[ -n "${TMUX:-}" ]]; then
-  # tmux consumes raw OSC 133 for its own prompt tracking. Send a wrapped copy
-  # so kitty and Ghostty can still track command boundaries and notify on finish.
   _dotfiles_tmux_precmd() {
     local cmd_status=$?
     emulate -L zsh -o no_aliases

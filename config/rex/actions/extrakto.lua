@@ -1,4 +1,3 @@
--- Extrakto: pick text from the pane in an overlay (scripts/extrakto.py).
 local util = require("lib.util")
 local check = util.check
 
@@ -29,10 +28,8 @@ local function open_overlay(ctx, label, command, overlay_bounds)
 						flavor = util.SHELL,
 						label = label,
 						options = {
-							-- Overlay tools need Homebrew's PATH, without login-shell runtime setup.
 							shell = "none",
 							path_prepend = { "/opt/homebrew/bin" },
-							-- Rex otherwise retains an overlay dismissed within its quick-exit threshold.
 							exit = { quick_exit_threshold_ms = 0 },
 							command = command(zoomed),
 						},

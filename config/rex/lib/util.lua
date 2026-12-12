@@ -1,11 +1,9 @@
--- Helpers shared by the actions in actions/.
 local M = {}
 
 M.SHELL = "com.superlogical.terminal.shell"
 M.TERMINAL = "com.superlogical.terminal"
 M.CONFIG_DIR = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/rex"
 
--- Rex calls return (result, err). Turn err into a Lua error.
 function M.check(result, err)
 	if err ~= nil then
 		error(err, 0)
@@ -13,7 +11,6 @@ function M.check(result, err)
 	return result
 end
 
--- The terminal reports its directory as file://host/path.
 function M.block_cwd(block_id)
 	if block_id == nil then
 		return nil

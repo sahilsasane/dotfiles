@@ -1,4 +1,3 @@
-#compdef hunk
 compdef _hunk hunk
 
 _hunk() {

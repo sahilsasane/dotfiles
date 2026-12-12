@@ -1,15 +1,14 @@
-#!/usr/bin/env python3
-"""Use Extrakto's standalone filters with a Rex terminal and fzf."""
-
-import os
-from pathlib import Path
 import json
+import os
 import subprocess
 import sys
+from pathlib import Path
 
 
 def rex(session, *args, **kwargs):
-    return subprocess.run(["rex", *args, "-s", session], check=True, text=True, **kwargs)
+    return subprocess.run(
+        ["rex", *args, "-s", session], check=True, text=True, **kwargs
+    )
 
 
 def fzf_env():
@@ -29,11 +28,15 @@ def pick(session, block):
     data_home = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
     engine = data_home / "extrakto"
     if not (engine / "extrakto.py").is_file():
-        raise FileNotFoundError(f"Extrakto's standalone filters are missing from {engine}")
+        raise FileNotFoundError(
+            f"Extrakto's standalone filters are missing from {engine}"
+        )
     sys.path.insert(0, str(engine))
     from extrakto import Extrakto, get_lines
 
-    text = rex(session, "capture", "-b", block, "--trim", "--unwrap", capture_output=True).stdout
+    text = rex(
+        session, "capture", "-b", block, "--trim", "--unwrap", capture_output=True
+    ).stdout
     modes = ("word", "all", "line")
     mode = 0
     query = ""
@@ -45,13 +48,30 @@ def pick(session, block):
         else:
             extractor = Extrakto(alt=name == "all")
             filters = extractor.all() if name == "all" else ["word"]
-            candidates = [value for filter_name in filters for value in extractor[filter_name].filter(text)]
+            candidates = [
+                value
+                for filter_name in filters
+                for value in extractor[filter_name].filter(text)
+            ]
         candidates = list(dict.fromkeys(reversed(candidates)))
         result = subprocess.run(
-            ["fzf", "--multi", "--no-height", "--layout=reverse", "--border=rounded", "--print-query",
-             "--expect=enter,tab,ctrl-f", "--tiebreak=index", f"--query={query}",
-             f"--header=Extrakto [{name}] | Tab insert | Enter copy | Ctrl-f filter | Esc close"],
-            input="\n".join(candidates), capture_output=False, stdout=subprocess.PIPE, text=True, env=env,
+            [
+                "fzf",
+                "--multi",
+                "--no-height",
+                "--layout=reverse",
+                "--border=rounded",
+                "--print-query",
+                "--expect=enter,tab,ctrl-f",
+                "--tiebreak=index",
+                f"--query={query}",
+                f"--header=Extrakto [{name}] | Tab insert | Enter copy | Ctrl-f filter | Esc close",
+            ],
+            input="\n".join(candidates),
+            capture_output=False,
+            stdout=subprocess.PIPE,
+            text=True,
+            env=env,
         )
         if result.returncode == 130:
             return
@@ -70,9 +90,19 @@ def pick(session, block):
         if key == "enter":
             subprocess.run(["pbcopy"], input=value, text=True, check=True)
         elif key == "tab":
-            # A paste event preserves bracketed paste in shells and editors.
-            event = {"block_id": block, "event": {"type": "paste", "payload": {"text": value}}}
-            rex(session, "api", "call", "block.event", "-", input=json.dumps(event), stdout=subprocess.DEVNULL)
+            event = {
+                "block_id": block,
+                "event": {"type": "paste", "payload": {"text": value}},
+            }
+            rex(
+                session,
+                "api",
+                "call",
+                "block.event",
+                "-",
+                input=json.dumps(event),
+                stdout=subprocess.DEVNULL,
+            )
         return
 
 
@@ -87,4 +117,8 @@ if __name__ == "__main__":
         input("Press Enter to close.")
     finally:
         restore = ["zoom", block, "--on"] if zoomed == "true" else ["focus", block]
-        subprocess.run(["rex", *restore, "-s", session], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(
+            ["rex", *restore, "-s", session],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )

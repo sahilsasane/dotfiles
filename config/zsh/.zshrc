@@ -1,6 +1,5 @@
 typeset -g DOTFILES_ZSH_DIR="${${(%):-%N}:A:h}"
 
-# Login shells already ran .zprofile; tmux can also start non-login shells.
 if [[ ! -o login ]]; then
   source "$DOTFILES_ZSH_DIR/profile.d/10-environment.zsh"
   source "$DOTFILES_ZSH_DIR/profile.d/40-runtimes.zsh"

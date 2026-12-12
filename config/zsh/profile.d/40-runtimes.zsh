@@ -1,7 +1,6 @@
 export NVM_DIR="$HOME/.nvm"
 
 if [[ -n "${NVM_BIN:-}" ]]; then
-  # Reload the functions without reselecting an already active Node version.
   source "$BREW_PREFIX/opt/nvm/nvm.sh" --no-use
 else
   source "$BREW_PREFIX/opt/nvm/nvm.sh"

@@ -38,9 +38,6 @@ __dotfiles_theme_apply_shell() {
     )
   fi
 
-  # Older installs still symlink LazyGit's entire config directory into this
-  # repo. Point the process at the selected runtime config until install.sh
-  # performs its safe directory migration.
   export LG_CONFIG_FILE="${theme_dir}/lazygit.yml"
 }
 

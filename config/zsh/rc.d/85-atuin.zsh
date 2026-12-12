@@ -18,5 +18,4 @@ fi
 unfunction __dotfiles_inside_current_tmux_pane
 
 eval "$(atuin init zsh)"
-# Atuin 18 binds `?` to its AI widget; restore normal question mark input.
 bindkey '?' self-insert

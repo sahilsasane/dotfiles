@@ -1,5 +1,3 @@
-# Keep the global defaults friendly for stdin pipelines; add previews only
-# to file-oriented widgets so `... | fzf` stays fast and uncluttered.
 export FZF_DEFAULT_OPTS="
   --ansi
   --height=55%
@@ -20,7 +18,6 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-range=:1500 {} 2>/dev/null || cat {}'"
 export FZF_ALT_C_COMMAND="fd --type d --hidden --follow --exclude .git"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --color=always {} | head -100'"
-# export FZF_COMPLETION_TRIGGER=''
 
 __dotfiles_git_commit_range() {
   emulate -L zsh
@@ -37,8 +34,6 @@ __dotfiles_git_commit_range() {
   fi
 }
 
-# In `git diff` or `gd`, press Ctrl-G to insert one commit hash, or mark up
-# to two commits with Tab and insert the resulting `A..B` range on Enter.
 __dotfiles_fzf_git_diff_commit_widget() {
   emulate -L zsh
 
