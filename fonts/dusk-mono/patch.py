@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 
 import build
 
-PATCHER_ARGUMENTS = ('--complete', '--mono', '--careful', '--no-progressbars', '--quiet')
+PATCHER_ARGUMENTS = ('--complete', '--careful', '--no-progressbars', '--quiet')
 UNCHANGED_TABLES = ('GSUB', 'GPOS', 'GDEF', 'cvt ', 'fpgm', 'prep', 'gasp', 'name')
 ICON_SAMPLE = (0xE0B0, 0xE0A0, 0xE5FA, 0xF179, 0xF015, 0xF0262, 0xF0085, 0xF313)
 
@@ -93,7 +93,7 @@ def verify(base_path, output):
     added = [cp for cp in result_cmap if cp not in base_cmap]
     for cp in added:
         if result['hmtx'].metrics[result_cmap[cp]][0] != advance:
-            raise AssertionError(f'{output.name}: U+{cp:04X} is not single width')
+            raise AssertionError(f'{output.name}: U+{cp:04X} does not advance one cell')
     missing = [cp for cp in ICON_SAMPLE if cp not in result_cmap]
     if missing:
         raise AssertionError(f'{output.name}: missing icons {[hex(c) for c in missing]}')

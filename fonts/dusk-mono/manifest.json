@@ -421,7 +421,6 @@
     "source": "https://github.com/ryanoasis/nerd-fonts",
     "arguments": [
       "--complete",
-      "--mono",
       "--careful",
       "--no-progressbars",
       "--quiet"
@@ -431,7 +430,7 @@
       {
         "output": "DuskMono-Bold.ttf",
         "base_sha256": "4cde142964900b5088b36f49367d89d2f51ffbdc09d92ed0c0c92e8c8249a31b",
-        "sha256": "b6015e9e8f06edc3c65b9bf558c9f5e5e61ef72fab15326fd361df7180e41d98",
+        "sha256": "24f54deaad60e5e143ef0c71ea1b03d8a031cedda60640a87e13f487d9c9878f",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -442,7 +441,7 @@
       {
         "output": "DuskMono-BoldItalic.ttf",
         "base_sha256": "36e0cee89e8aefddcdc1aa95ee846246896ad7576486597537bd9fe282b5dbc8",
-        "sha256": "484c41ccc18f41c5c24efe261b8bbce7fb7908f0314428f2cd6afca93e656c46",
+        "sha256": "3eb6f65424dff829fab18f1808a30aad263cae9b92053b175ed2b74677ed2f1b",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -453,7 +452,7 @@
       {
         "output": "DuskMono-ExtraBold.ttf",
         "base_sha256": "b9546ca5c066e520fa8d7bf28ba09f4ea55dedc1b794625c7925ad485f80d4a2",
-        "sha256": "078dc0017367230cec05a18a503ac36c4958966bc19cb901e169a487b97de7c0",
+        "sha256": "d36257803de0be1503cf34293985455d9440b504a0f3740372bf6650dde5e862",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -464,7 +463,7 @@
       {
         "output": "DuskMono-ExtraBoldItalic.ttf",
         "base_sha256": "dc58248322ccdce76f7cd5c048be48aba114c7f5e70dcb2583ea6f46cab40122",
-        "sha256": "f5fd202350ffc6211478aec8e925e57061b41145bc5e12d6f6318a2da067da32",
+        "sha256": "ef1829ffb658167fe11471594780b92e4b77537339634dc1872258d95c8cdb14",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -475,7 +474,7 @@
       {
         "output": "DuskMono-ExtraLight.ttf",
         "base_sha256": "f6ba76367bf9b743c025dfca7fe174f2104b51c3ec7a401c4da909d1e551d0c7",
-        "sha256": "b704dc5bcb436ec032dbfb6b193f70b764979452ee020626eafbf1cc9d585160",
+        "sha256": "12028e8323901c8974f98945807d55fd9eef8ebe78476a37822a5bada63b7c85",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -486,7 +485,7 @@
       {
         "output": "DuskMono-ExtraLightItalic.ttf",
         "base_sha256": "007515c0b02ede31388ee3868ace46a63879cc7f4ad88313930e41fb89d621c6",
-        "sha256": "4bde6d55f7f316fc4640d4208e449fcfc2b30b559d0da44b32ad829aace9e7db",
+        "sha256": "7c86a70144781dbf1fc830f33a545e02d9675a09a137581f43733feb92b8c84e",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -497,7 +496,7 @@
       {
         "output": "DuskMono-Italic.ttf",
         "base_sha256": "985ec8d91331db1ff0463f2118e054e7efedd5e42f40c968a3e45877b024bb24",
-        "sha256": "82d128fdc319797a60cfafc2f873e2187483c91257e4d059f20004b971b912bf",
+        "sha256": "bbe83f9f264ab9747a50763c319532eff50d5613c7407a729fff020f50ce6631",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -508,7 +507,7 @@
       {
         "output": "DuskMono-Light.ttf",
         "base_sha256": "ddcddc4e25b7feaee4c8eca0148c544db21d980cf6debee8fcc42b3f4db35fb0",
-        "sha256": "3fd6a82663617e614b9f2fbc5cedd164f40721c51b059711cd892706e77bc5b2",
+        "sha256": "4662ade1d2db7f74fab0aebdef33219b5e75a9097fc3b650ba8e2db19d9d1c3a",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -519,7 +518,7 @@
       {
         "output": "DuskMono-LightItalic.ttf",
         "base_sha256": "f10b3ca6a9a3be4064a8871222a6212e3d12cef81fff9a5c18d5353818c0aeb5",
-        "sha256": "f99c6bd312616e2e6aa2e9b58589ddd092d0817cd1804b4aee2b45093e3b110a",
+        "sha256": "f29197bd51b5b28b427165c25f6bc31df5fcf568a6b5d9a4a57bebb733694ea1",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -530,7 +529,7 @@
       {
         "output": "DuskMono-Medium.ttf",
         "base_sha256": "15b3b5bd73a973c2827b866cf250a2f120f963887f7db5365e12dd3afffa2333",
-        "sha256": "e70292584d5ac3e894ee4c14d79a1653fd176e497c6ae68befa0bea62dbcd619",
+        "sha256": "bb8d60ba7418fc2178598b00114c72311b41c9d26d1e96b4230626f9df0227e7",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -541,7 +540,7 @@
       {
         "output": "DuskMono-MediumItalic.ttf",
         "base_sha256": "8bafb0ef5b4782e2549357c997e68bd4612c2e9a4c807877adb0367084110cf1",
-        "sha256": "63f46010ac79ff7df852297f16335677e356b46662dd4b600fc4f8e17357ee1f",
+        "sha256": "b7c7718c529cef91da8d5b59c9fd6f857014bfd250cb6c993e43cbf8ed88e8e5",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -552,7 +551,7 @@
       {
         "output": "DuskMono-Regular.ttf",
         "base_sha256": "4203900327b4360708558a237e9b2d836fc9565dd18c3f2b885ec73c6bb1f39a",
-        "sha256": "075e2754c5f8dd3818dff99df93299c1b02ba972d3677266d83ad6302772a00a",
+        "sha256": "6e849bb489a871329c85a67cdefb18501caf4596ccb3b9f270f8fcc96b3e8511",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -563,7 +562,7 @@
       {
         "output": "DuskMono-SemiBold.ttf",
         "base_sha256": "635664f361aa319ca4bf7bc11e5bd50c87cfb32b2e6912d2c8082c2bedc9fcc1",
-        "sha256": "1b4a2dcc638d3c4b0c5a1697a915788171e53ed1f6ec1d3e091779810a817de1",
+        "sha256": "942495c6754b6dba185b43100d8725dd1ccdf67f98e9213eda6bc440992817f1",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -574,7 +573,7 @@
       {
         "output": "DuskMono-SemiBoldItalic.ttf",
         "base_sha256": "93ffbf3a044dc8d323a1814ccc970c9e18238a0ccc0c8569b864bb38793de026",
-        "sha256": "5f92e1f5ae5274da03570b0e6e27c2559317893289b9835a291cf6aa1a8d18d8",
+        "sha256": "21d527d3b29df138d2901f3d56500839f08a59cc5ac11faeb6bb2cf6ebdb89e6",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,
@@ -585,7 +584,7 @@
       {
         "output": "DuskMono-Thin.ttf",
         "base_sha256": "d5c17ad2b32de4c02503bbfae22766939d94c6dc11fd3e2715b9e11d5672aa37",
-        "sha256": "059b06b86e0d5441f3da6a61db988b1b667c6d8f56961767cda8d3446a1ecf2c",
+        "sha256": "eb231bde1eb296138ed033b4bafafad525893dcc132c824191c61224bfc179b0",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1773,
@@ -596,7 +595,7 @@
       {
         "output": "DuskMono-ThinItalic.ttf",
         "base_sha256": "c0f4b6e41a02e1188e8917ba806e530cbdc632da4332e407deca9bc9db26f0ee",
-        "sha256": "2e2ba443adbb8d286b5ace081bd2f270a147e25912e64456a3b9d9704e2b42b0",
+        "sha256": "ab726ec808dae326576ddd64bd53835116104512d4f62a410a8e0442b0e5e5a4",
         "added_codepoints": 10607,
         "added_glyphs": 10607,
         "original_glyphs_unchanged": 1759,

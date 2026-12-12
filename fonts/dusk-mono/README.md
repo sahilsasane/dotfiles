@@ -65,20 +65,25 @@ that this exception still matches the upstream language-system definition.
 
 ## How the icons are added
 
-`patch.py` runs the Nerd Fonts `font-patcher` (`--complete --mono --careful`) on
-a copy of each built face, then copies only the added glyphs, their `cmap`
-entries, and their Unicode range bits onto the verified face. It does not ship
-the patcher's own output. With `--mono` the patcher widens existing zero-width
-combining marks to a full cell, which would shift diacritics, so everything the
-font already had stays exactly as `build.py` produced it.
+`patch.py` runs the Nerd Fonts `font-patcher` (`--complete --careful`) on a copy
+of each built face, then copies only the added glyphs, their `cmap` entries, and
+their Unicode range bits onto the verified face. It does not ship the patcher's
+own output, because `fontforge` rewrites the font's tables on save. Grafting
+keeps everything the font already had exactly as `build.py` produced it.
+
+The icons match the regular Nerd Font variant, not the `Mono` variant. Each
+icon advances exactly one cell, but it is drawn at its natural size and can
+overflow into the next cell, so follow an icon with a space. The `Mono` variant
+(`--mono`) shrinks every icon to fit one cell, which makes them about a third
+smaller.
 
 Verification confirms that `GSUB`, `GPOS`, `GDEF`, hinting tables, and names
 are byte-identical, that every original glyph outline, metric, and `cmap`
-mapping is unchanged, and that every added icon is exactly one cell wide. It
+mapping is unchanged, and that every added icon advances exactly one cell. It
 then shapes the same strings as the build check, across all six language
 settings, and requires identical glyph names, clusters, positions, and advances
 before and after. A sample of icons from the Powerline, Seti, Font Awesome,
-Material Design, and Font Logos sets must shape to real, single-width glyphs.
+Material Design, and Font Logos sets must shape to real glyphs.
 
 ## Install
 
