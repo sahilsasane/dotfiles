@@ -71,7 +71,6 @@ brew "teamookla/speedtest/speedtest"
 
 cask "codex"
 cask "db-browser-for-sqlite"
-cask "iterm2"
 cask "postman"
 cask "warp"
 

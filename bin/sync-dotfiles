@@ -11,7 +11,4 @@ if [ -f "$HOME/bin/tmxp" ]; then
   install -m 0755 "$HOME/bin/tmxp" "$ROOT_DIR/bin/tmxp"
 fi
 
-plutil -convert xml1 -o "$ROOT_DIR/macos/iterm2/com.googlecode.iterm2.plist" \
-  "$HOME/Library/Preferences/com.googlecode.iterm2.plist"
-
 echo "Sync complete. Review with: git status --short"

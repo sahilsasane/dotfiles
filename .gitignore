@@ -53,11 +53,6 @@ uv/
 # ========================
 node_modules/
 
-# ========================
-# iTerm / macOS app data
-# ========================
-macos/iterm2/AppSupport
-macos/iterm2/sockets/
 config/lazygit/state.yml
 raycast/ai/
 cagent/
