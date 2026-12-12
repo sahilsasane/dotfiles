@@ -64,7 +64,6 @@ link_path "$DOTFILES_ROOT/bin/lgai" "$HOME/.local/bin/lgai"
 link_path "$DOTFILES_ROOT/bin/lg-nvim-edit" "$HOME/.local/bin/lg-nvim-edit"
 link_path "$DOTFILES_ROOT/bin/tmx" "$HOME/.local/bin/tmx"
 link_path "$DOTFILES_ROOT/bin/ds" "$HOME/.local/bin/ds"
-link_path "$DOTFILES_ROOT/bin/dotfiles-theme" "$HOME/.local/bin/dotfiles-theme"
 
 # Each config/<tool> becomes ~/.config/<tool>, except the tools below that need
 # a real directory.
@@ -73,29 +72,23 @@ for source in "$DOTFILES_ROOT"/config/*; do
   link_path "$source" "$CONFIG_HOME/${source##*/}"
 done
 
-# These applications need a real config directory so the theme controller can
-# switch only their selected child files. Existing real directories are kept,
-# so local state such as Lazygit's state.yml survives.
 prepare_runtime_dir "$CONFIG_HOME/lazygit"
-link_path "$CONFIG_HOME/dotfiles-theme/lazygit.yml" "$CONFIG_HOME/lazygit/config.yml"
+link_path "$DOTFILES_ROOT/config/lazygit/config.yml" "$CONFIG_HOME/lazygit/config.yml"
 
 prepare_runtime_dir "$CONFIG_HOME/atuin"
-link_path "$CONFIG_HOME/dotfiles-theme/atuin.toml" "$CONFIG_HOME/atuin/config.toml"
+link_path "$DOTFILES_ROOT/config/atuin/config.toml" "$CONFIG_HOME/atuin/config.toml"
 link_path "$DOTFILES_ROOT/config/atuin/themes" "$CONFIG_HOME/atuin/themes"
 
 prepare_runtime_dir "$CONFIG_HOME/git"
 link_path "$DOTFILES_ROOT/config/git/config" "$CONFIG_HOME/git/config"
 link_path "$DOTFILES_ROOT/config/git/ignore" "$CONFIG_HOME/git/ignore"
-link_path "$CONFIG_HOME/dotfiles-theme/gitk" "$CONFIG_HOME/git/gitk"
+link_path "$DOTFILES_ROOT/config/git/gitk" "$CONFIG_HOME/git/gitk"
 
-# Kitty reads the runtime include written by dotfiles-theme.
 prepare_runtime_dir "$CONFIG_HOME/kitty"
 link_path "$DOTFILES_ROOT/config/kitty/kitty.conf" "$CONFIG_HOME/kitty/kitty.conf"
+link_path "$DOTFILES_ROOT/config/kitty/themes" "$CONFIG_HOME/kitty/themes"
 
-link_path "$DOTFILES_ROOT/macos/iterm2/com.googlecode.iterm2.plist" "$HOME/Library/Preferences/com.googlecode.iterm2.plist"
-
-mkdir -p "$CONFIG_HOME/dotfiles-theme" "$HOME/.cache"
-"$DOTFILES_ROOT/bin/dotfiles-theme" apply
+mkdir -p "$HOME/.cache"
 
 if [[ "$(uname)" = Darwin ]]; then
   mkdir -p "$HOME/Library/LaunchAgents"

@@ -2,7 +2,6 @@
 
 Personal macOS development setup for zsh, Neovim, Rex, tmux, Git, and terminal
 tools. Configs live in this repository and are linked into the home directory.
-Theme selections and application state live outside the repository.
 
 This setup includes personal Git settings, DataOS integrations, and some
 Apple Silicon and user-specific paths. Review those before using it on another
@@ -13,7 +12,7 @@ machine.
 | Path                                                                                                                                 | Contents                                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | [`Brewfile`](Brewfile)                                                                                                               | Homebrew packages, casks, VS Code extensions, and Go, Cargo, and npm packages   |
-| [`bin/`](bin/)                                                                                                                       | Bootstrap, installer, theme controller, and command-line helpers                |
+| [`bin/`](bin/)                                                                                                                       | Bootstrap, installer, and command-line helpers                                  |
 | [`home/.zshenv`](home/.zshenv)                                                                                                       | XDG directories and `ZDOTDIR=~/.config/zsh`                                     |
 | [`config/zsh/`](config/zsh/)                                                                                                         | Ordered shell modules, Oh My Posh prompts, completions, fzf, and aliases        |
 | [`config/nvim/`](config/nvim/)                                                                                                       | Neovim settings, plugin specs, custom Git line history, and plugin lockfile     |
@@ -21,11 +20,11 @@ machine.
 | [`config/tmux/`](config/tmux/)                                                                                                       | Pane and session workflow, plugins, themes, recording, and agent-status helpers |
 | [`config/git/`](config/git/)                                                                                                         | Git aliases, Delta, global ignore rules, and gitk themes                        |
 | [`config/kitty/`](config/kitty/), [`config/ghostty/`](config/ghostty/)                                                               | Terminal settings, themes, Kitty tab bar assets, and Ghostty cursor shaders     |
-| [`config/atuin/`](config/atuin/), [`config/lazygit/`](config/lazygit/)                                                               | History search and Git UI settings with light and dark variants                 |
+| [`config/atuin/`](config/atuin/), [`config/lazygit/`](config/lazygit/)                                                               | History search and Git UI settings                                              |
 | [`config/yazi/`](config/yazi/)                                                                                                       | File manager settings and bundled Catppuccin flavors                            |
 | [`config/tldr/`](config/tldr/), [`config/eza/`](config/eza/), [`config/ripgrep/`](config/ripgrep/), [`config/procs/`](config/procs/) | CLI themes and output settings                                                  |
 | [`config/fastfetch/`](config/fastfetch/), [`config/htop/`](config/htop/), [`config/fish/`](config/fish/)                             | System-info settings, process viewer settings, and a fish uv snippet            |
-| [`macos/`](macos/)                                                                                                                   | iTerm2 preferences, theme launch agent, and optional Karabiner rule             |
+| [`macos/`](macos/)                                                                                                                   | Launch agent for the Rex watcher                                                |
 | [`fonts/sahil-mono/`](fonts/sahil-mono/README.md)                                                                                    | Reproducible JetBrains Mono variant for Rex                                     |
 | [`benchmarks/rex-copy-mode/`](benchmarks/rex-copy-mode/README.md)                                                                    | Historical copy-mode measurements, fixtures, and benchmark script               |
 
@@ -62,10 +61,8 @@ The installer:
 - Links `home/.zshenv` to `~/.zshenv` and configs to `~/.config/<tool>`.
   Atuin, Git, Kitty, and Lazygit keep real directories with selected child
   files linked into them.
-- Links `lgai`, `tmx`, `ds`, and `dotfiles-theme` into `~/.local/bin`.
-- Links the iTerm2 plist into `~/Library/Preferences`.
-- Applies the selected theme and installs the macOS launch agent
-  `com.sahilsasane.dotfiles-theme`.
+- Links `lgai`, `tmx`, and `ds` into `~/.local/bin`.
+- Installs the macOS launch agents from `macos/launchd`.
 
 Existing non-symlink targets are moved to `.backup.<timestamp>` before
 replacement. Existing symlinks are replaced. The four real config directories
@@ -144,7 +141,7 @@ tldr k
 
 `MANPAGER` removes manpage overstrike characters with `col -b` before passing
 the text to Bat. `ATUIN_CONFIG_DIR` points to `~/.config/atuin`, and
-`TLRC_CONFIG` points to the theme-selected tldr configuration.
+`TLRC_CONFIG` points to the Catppuccin Mocha tldr configuration.
 
 ## Use Rex and tmux
 
@@ -245,35 +242,6 @@ is ignored by Git. Costs come from the response when present or from the
 helper's supported pricing estimate. Missing usage or unsupported pricing is
 reported without blocking the commit flow.
 
-## Switch themes
-
-In an interactive zsh shell, use:
-
-```sh
-theme light
-theme dark
-theme auto
-theme toggle
-theme status
-```
-
-Use `dotfiles-theme` with the same arguments outside zsh, or `:Theme light`
-and `:Theme dark` inside Neovim. The default is dark until you select a mode.
-Light mode selects Catppuccin Latte for supported tools. Dark mode retains the
-configured dark palettes.
-
-`light` and `dark` are manual overrides. `auto` follows macOS appearance through
-the launch agent every 30 seconds. The controller reads the system appearance
-without changing it and writes selections under `~/.config/dotfiles-theme/`.
-Rex appearance and iTerm2 preferences are configured separately.
-
-Kitty reloads when invoked from a Kitty environment with remote control
-available. Active tmux servers reload, and Neovim watches the effective-mode
-file. The zsh `theme` function refreshes the current shell palette, fzf, and
-prompt. Other open shells need `rl` or their own `theme` invocation. Ghostty,
-Lazygit, Atuin, Git, and other CLI tools use their selected settings on the next
-supported reload or launch. Reload Kitty manually with `kitty @ load-config`.
-
 ## Keep configs in sync
 
 Edits through the installed config symlinks already change this repository.
@@ -285,8 +253,7 @@ git status --short
 git diff --check
 ```
 
-The sync script copies `~/bin/tmxp` back when present and converts the installed
-iTerm2 preferences to the repository's XML plist. Review the diff before
+The sync script copies `~/bin/tmxp` back when present. Review the diff before
 committing. It does not export other applications' state.
 
 Keep credentials and machine-specific overrides in `~/.zshrc.local` or macOS
