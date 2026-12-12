@@ -60,9 +60,8 @@ with tempfile.TemporaryDirectory(prefix='tmux-recording-') as directory:
         assert 'SECOND_PANE' not in logs[0].read_text()
         assert logs[0] != logs[1]
         assert all(p.stat().st_mode & 0o777 == 0o600 for p in logs)
-        for theme in ('dark', 'light'):
-            tmux('source-file', str(ROOT / f'tmux/themes/{theme}.conf'))
-            assert 'REC' in tmux('display-message', '-p', '-t', panes[0], '#{E:status-left}')
+        tmux('source-file', str(ROOT / 'tmux/themes/dark.conf'))
+        assert 'REC' in tmux('display-message', '-p', '-t', panes[0], '#{E:status-left}')
         toggle(panes[0])
         assert tmux('display-message', '-p', '-t', panes[0], '#{pane_pipe}') == '0'
         assert 'REC' not in tmux('display-message', '-p', '-t', panes[0], '#{E:status-left}')

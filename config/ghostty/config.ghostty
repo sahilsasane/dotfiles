@@ -1,8 +1,6 @@
 # Managed from dotfiles. The App Support config should only load this file.
 
-# Runtime-selected by `theme`; it overrides this dark default when installed.
-theme = /Users/sahilsasane/dotfiles/config/ghostty/themes/iterm-dark.ghostty
-config-file = ?~/.config/dotfiles-theme/ghostty.conf
+theme = /Users/sahilsasane/dotfiles/config/ghostty/themes/dark.ghostty
 
 # Typography and color rendering
 font-family = "JetBrains Mono"
@@ -82,7 +80,6 @@ quick-terminal-autohide = true
 quick-terminal-space-behavior = move
 
 # Clipboard and safety
-# Ghostty uses a byte limit instead of iTerm's line count.
 scrollback-limit = 16777216
 
 copy-on-select = false
