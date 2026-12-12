@@ -15,7 +15,7 @@ local function setup_image_preview(_, opts)
     local source = table.concat(vim.fn.readfile(path), '\n')
     if not source:find('currentColor', 1, true) then return path end
 
-    local color = vim.o.background == 'light' and '#4c4f69' or '#cdd6f4'
+    local color = '#cdd6f4'
     local cache_key = vim.fn.sha256(path .. ':' .. vim.fn.getftime(path) .. ':' .. color)
     local preview_path = preview_dir .. '/' .. cache_key .. '.svg'
     if vim.fn.filereadable(preview_path) == 0 then
@@ -107,11 +107,9 @@ return {
     name = 'catppuccin',
     priority = 1000,
     config = function()
-      local theme = require 'dotfiles_theme'
       local catppuccin_options = {
-        flavour = 'auto',
-        background = { light = 'latte', dark = 'mocha' },
-        transparent_background = theme.effective() == 'dark',
+        flavour = 'mocha',
+        transparent_background = true,
         no_italic = false,
         no_bold = false,
         no_underline = false,
@@ -244,15 +242,9 @@ return {
           },
         },
       }
-      theme.configure = function(mode)
-        catppuccin_options.transparent_background = mode == 'dark'
-        vim.o.background = mode
-        require('catppuccin').setup(catppuccin_options)
-        vim.cmd.colorscheme 'catppuccin'
-      end
-      theme.apply()
-      theme.watch()
-      theme.command()
+      vim.o.background = 'dark'
+      require('catppuccin').setup(catppuccin_options)
+      vim.cmd.colorscheme 'catppuccin'
     end,
   },
 
