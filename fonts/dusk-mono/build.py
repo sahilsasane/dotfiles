@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Sahil Mono's default alternates without remapping Unicode glyphs.
+"""Build Dusk Mono's default alternates without remapping Unicode glyphs.
 
 Requires fonttools==4.68.0 and uharfbuzz==0.57.0. Keep Rex Ligatures ON:
 this font deliberately carries the chosen substitutions in default-on calt.
@@ -27,7 +27,7 @@ EXAMPLES = ('&&', '&', '&&&', '$', '$$', '!=', '!==', '==', '===', '->',
             'https://example.com/a?x=1&y=2', 'g j K k $ & Q 026985 t l m W w f')
 ASCII_PAIRS = tuple(''.join(p) for p in itertools.product(
     map(chr, range(32, 127)), repeat=2))
-BUILD_VERSION = 2
+BUILD_VERSION = 3
 
 
 def variants(font):
@@ -121,7 +121,7 @@ def build(source, output):
     metrics = dict(font['hmtx'].metrics)
     referenced = {component.glyphName for glyph in snapshots.values()
                   if glyph.isComposite() for component in glyph.components}
-    backups = {name: f'{name}.sahil-original' for name in replacements
+    backups = {name: f'{name}.dusk-original' for name in replacements
                if name in referenced}
     order = list(font.getGlyphOrder())
     if set(backups.values()) & set(order):
@@ -151,14 +151,14 @@ def build(source, output):
     # Preserve legacy weight grouping/style names and all license/author records.
     for record in font['name'].names:
         if record.nameID in (1, 3, 4, 6, 16, 18, 21, 25):
-            value = record.toUnicode().replace('JetBrains Mono', 'Sahil Mono')
-            value = value.replace('JetBrainsMono', 'SahilMono')
+            value = record.toUnicode().replace('JetBrains Mono', 'Dusk Mono')
+            value = value.replace('JetBrainsMono', 'DuskMono')
             font['name'].setName(value, record.nameID, record.platformID,
                                  record.platEncID, record.langID)
     for record in font['name'].names:
         if record.nameID in (3, 5):
             value = record.toUnicode().replace('2.305', '2.306')
-            value = f'{value}; Sahil Mono build {BUILD_VERSION}'
+            value = f'{value}; Dusk Mono build {BUILD_VERSION}'
             font['name'].setName(value, record.nameID, record.platformID,
                                  record.platEncID, record.langID)
     font.save(output)
@@ -253,7 +253,7 @@ def main():
     if len(sources) != 16:
         raise ValueError(f'Expected 16 static faces, found {len(sources)}')
     destination.mkdir(parents=True, exist_ok=True)
-    report = {'family': 'Sahil Mono', 'upstream_commit': commit,
+    report = {'family': 'Dusk Mono', 'upstream_commit': commit,
               'upstream': 'https://github.com/JetBrains/JetBrainsMono',
               'features': FEATURES, 'build_version': BUILD_VERSION,
               'method': 'bake base outlines and merge selected GSUB lookups into calt',
@@ -263,7 +263,7 @@ def main():
                                 'glyph names, positions and localized substitutions retained',
               'faces': []}
     for source in sources:
-        output = destination / source.name.replace('JetBrainsMono', 'SahilMono')
+        output = destination / source.name.replace('JetBrainsMono', 'DuskMono')
         build(source, output)
         report['faces'].append(verify(source, output))
         print(f'PASS {output.name}', flush=True)

@@ -25,7 +25,7 @@ machine.
 | [`config/tldr/`](config/tldr/), [`config/eza/`](config/eza/), [`config/ripgrep/`](config/ripgrep/), [`config/procs/`](config/procs/) | CLI themes and output settings                                                  |
 | [`config/fastfetch/`](config/fastfetch/), [`config/htop/`](config/htop/), [`config/fish/`](config/fish/)                             | System-info settings, process viewer settings, and a fish uv snippet            |
 | [`macos/`](macos/)                                                                                                                   | Launch agent for the Rex watcher                                                |
-| [`fonts/sahil-mono/`](fonts/sahil-mono/README.md)                                                                                    | Reproducible JetBrains Mono variant for Rex                                     |
+| [`fonts/dusk-mono/`](fonts/dusk-mono/README.md)                                                                                      | Reproducible JetBrains Mono variant with Nerd Font icons for Rex                |
 | [`benchmarks/rex-copy-mode/`](benchmarks/rex-copy-mode/README.md)                                                                    | Historical copy-mode measurements, fixtures, and benchmark script               |
 
 ## Set up a machine
@@ -82,8 +82,9 @@ Additional setup is manual:
 
 - Rex, Ghostty, Kitty, and fonts are not installed by
   `Brewfile`. Rex appearance is configured in the app's Settings.
-- Build and install [Sahil Mono](fonts/sahil-mono/README.md) separately if you
-  want the configured character variants in Rex. Keep Rex's Ligatures enabled.
+- Build and install [Dusk Mono](fonts/dusk-mono/README.md) separately if you
+  want the configured character variants and Nerd Font icons in Rex. Keep Rex's
+  Ligatures enabled.
 - Kitty's custom `tab_bar.py` is tracked but not linked by the installer.
   Link it into `~/.config/kitty` if you use the configured custom tab bar.
 - `bin/tmxp` and `bin/dsbox` remain repo-local. Link them manually if you want
