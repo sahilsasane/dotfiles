@@ -48,7 +48,10 @@ return {
       request_pending_text = false,
       disable = {
         cond = {
-          function(bufnr) return vim.bo[bufnr].filetype ~= 'go' end,
+          function(bufnr)
+            local ft = vim.bo[bufnr].filetype
+            return ft ~= 'go' and ft ~= 'python'
+          end,
         },
       },
       text_format = function(symbol)

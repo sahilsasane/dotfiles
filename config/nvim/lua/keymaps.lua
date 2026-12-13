@@ -13,7 +13,9 @@ vim.diagnostic.config {
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
   virtual_text = true,
   virtual_lines = false,
-  jump = { float = true },
+  jump = {
+    on_jump = function(_, bufnr) vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false } end,
+  },
 }
 
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
@@ -49,7 +51,9 @@ vim.keymap.set('v', '<leader>p', '"+p', { desc = 'Paste from system clipboard' }
 -- to point an agent at them. The path is relative to Neovim's working directory.
 local function copy_line_reference()
   local first, last = vim.fn.line 'v', vim.fn.line '.'
-  if first > last then first, last = last, first end
+  if first > last then
+    first, last = last, first
+  end
   local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ':.')
   local ref = first == last and ('%s:%d'):format(path, first) or ('%s:%d-%d'):format(path, first, last)
   vim.fn.setreg('+', ref)

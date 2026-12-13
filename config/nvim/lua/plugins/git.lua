@@ -100,7 +100,10 @@ return {
       },
       hooks = {
         diff_buf_win_enter = function(_, winid, ctx)
-          if ctx.layout_name == 'diff1_inline' then vim.wo[winid].signcolumn = 'no' end
+          if ctx.layout_name == 'diff1_inline' then
+            vim.wo[winid].signcolumn = 'no'
+            vim.wo[winid].foldlevel = 99
+          end
         end,
       },
       file_panel = {
