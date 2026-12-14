@@ -1,5 +1,6 @@
 require("actions.panes")
 require("actions.extrakto")
+require("actions.lazygit")
 require("actions.workspace")
 
 rex.set("resume.trust.nvim", {
@@ -20,6 +21,7 @@ rex.bind(PREFIX .. "ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind(PREFIX .. "r", "client.config.reload")
 rex.bind(PREFIX .. "ctrl+e", "extrakto")
 rex.bind(PREFIX .. "ctrl+p", "floating_shell_here")
+rex.bind(PREFIX .. "g", "lazygit_float")
 
 rex.bind(PREFIX .. "h", "resize_repeat", { direction = "left" })
 rex.bind(PREFIX .. "j", "resize_repeat", { direction = "down" })

@@ -172,6 +172,7 @@ The current Rex pane bindings differ from tmux:
 | Open scrollback copy mode                  | Prefix, then `[`             | Prefix, then `[`                          |
 | Open Extrakto                              | Prefix, then `Ctrl-E`        | Prefix, then `Ctrl-E`                     |
 | Open a floating shell                      | Prefix, then `Ctrl-P`        | Prefix, then `Shift-P` through Floax      |
+| Open or restore floating LazyGit           | Prefix, then `g`             | —                                         |
 | Browse sessions                            | Prefix, then `e` or `Ctrl-F` | Prefix, then `e`, or `f` through SessionX |
 | Reload config                              | Prefix, then `r`             | Prefix, then `r`                          |
 
@@ -180,6 +181,19 @@ with `h/j/k/l` to resize or `Shift-h/j/k/l` to move. Press `Enter` or `q` to
 leave that mode. New panes, tabs, and floating shells use the focused pane's
 directory. `Cmd-K` clears shell scrollback and redraws the prompt, and
 `Cmd-Backspace` sends `Ctrl-U` to clear the input line.
+
+Rex keeps one floating LazyGit process per session. Press `Ctrl-Space`, then
+`g` to open it for the focused pane's Git worktree. Invoking it from a
+different repo switches the same process to that repo. The float stays in
+its original tab. Press `q` or `Esc` in the main view to minimize it and
+return to the calling pane. `Ctrl-Q` quits. Neovim's `<leader>gg` is independent.
+
+The launcher locks the session directory under `~/.cache/rex-lazygit/`.
+LazyGit removes its socket on exit. After a crash, the next launch in that
+session clears the socket if it refuses connections. Switching repos uses
+LazyGit 0.68's `--server --filter` and the English **Stop filtering** menu to
+return to Files. If a LazyGit update changes that menu, check the pane before
+retrying the shortcut.
 
 Rex copy mode opens a styled scrollback snapshot in a disposable Neovim
 overlay. Use `v`, `V`, or `Ctrl-V` to select, then `Enter` to copy the selection

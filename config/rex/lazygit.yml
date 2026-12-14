@@ -1,0 +1,15 @@
+# Only loaded by the Rex floating pane.
+keybinding:
+  universal:
+    quit: '<c-q>'
+customCommands:
+  - key: 'q'
+    context: 'global'
+    command: 'rex do -b "$REX_BLOCK" lazygit_minimize'
+    description: 'Minimize LazyGit'
+    output: 'none'
+  - key: '<esc>'
+    context: 'global'
+    command: 'rex do -b "$REX_BLOCK" lazygit_minimize'
+    description: 'Minimize LazyGit'
+    output: 'none'
