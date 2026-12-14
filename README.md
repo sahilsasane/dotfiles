@@ -174,6 +174,7 @@ The current Rex pane bindings differ from tmux:
 | Open a floating shell                      | Prefix, then `Ctrl-P`        | Prefix, then `Shift-P` through Floax      |
 | Pick a minimized floating window            | Prefix, then `f`             | —                                         |
 | Open or restore floating LazyGit           | Prefix, then `g`             | —                                         |
+| Resume an Atuin agent thread               | Prefix, then `t`             | —                                         |
 | Browse sessions                            | Prefix, then `e` or `Ctrl-F` | Prefix, then `e`, or `f` through SessionX |
 | Reload config                              | Prefix, then `r`             | Prefix, then `r`                          |
 
@@ -199,6 +200,18 @@ session clears the socket if it refuses connections. Switching repos uses
 LazyGit 0.68's `--server --filter` and the English **Stop filtering** menu to
 return to Files. If a LazyGit update changes that menu, check the pane before
 retrying the shortcut.
+
+Press `Ctrl-Space`, then `t` to choose an agent or **All agents** in Rex.
+Counts cover the latest 2,000 top-level Atuin threads across all repositories.
+The thread list defaults to the focused pane's Git worktree, including
+subdirectories. Choose **Show all repositories** to widen the search.
+Outside Git, all folders are shown.
+
+Type to filter the list or choose the search row to search message contents
+within the selected agent and repository (up to 100 matches). `Esc` returns
+to agent selection. `Enter` on a thread focuses its existing tab in this
+session or resumes it in a new tab. If its original folder is missing,
+Rex asks for a directory.
 
 Rex copy mode opens a styled scrollback snapshot in a disposable Neovim
 overlay. Use `v`, `V`, or `Ctrl-V` to select, then `Enter` to copy the selection

@@ -1,6 +1,7 @@
 require("actions.panes")
 require("actions.extrakto")
 require("actions.lazygit")
+require("actions.threads")
 require("actions.workspace")
 
 rex.set("resume.trust.nvim", {
@@ -23,6 +24,7 @@ rex.bind(PREFIX .. "ctrl+e", "extrakto")
 rex.bind(PREFIX .. "ctrl+p", "floating_shell_here")
 rex.bind(PREFIX .. "f", "restore_float")
 rex.bind(PREFIX .. "g", "lazygit_float")
+rex.bind(PREFIX .. "t", "atuin_threads")
 
 rex.bind(PREFIX .. "h", "resize_repeat", { direction = "left" })
 rex.bind(PREFIX .. "j", "resize_repeat", { direction = "down" })
