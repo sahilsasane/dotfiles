@@ -172,6 +172,7 @@ The current Rex pane bindings differ from tmux:
 | Open scrollback copy mode                  | Prefix, then `[`             | Prefix, then `[`                          |
 | Open Extrakto                              | Prefix, then `Ctrl-E`        | Prefix, then `Ctrl-E`                     |
 | Open a floating shell                      | Prefix, then `Ctrl-P`        | Prefix, then `Shift-P` through Floax      |
+| Pick a minimized floating window            | Prefix, then `f`             | —                                         |
 | Open or restore floating LazyGit           | Prefix, then `g`             | —                                         |
 | Browse sessions                            | Prefix, then `e` or `Ctrl-F` | Prefix, then `e`, or `f` through SessionX |
 | Reload config                              | Prefix, then `r`             | Prefix, then `r`                          |
@@ -181,6 +182,10 @@ with `h/j/k/l` to resize or `Shift-h/j/k/l` to move. Press `Enter` or `q` to
 leave that mode. New panes, tabs, and floating shells use the focused pane's
 directory. `Cmd-K` clears shell scrollback and redraws the prompt, and
 `Cmd-Backspace` sends `Ctrl-U` to clear the input line.
+
+Press `Ctrl-Space`, then `f` to choose a minimized floating window across
+the current Rex session. The picker shows its tab, directory and process ID
+when available. `Enter` restores it in its original tab. `Esc` cancels.
 
 Rex keeps one floating LazyGit process per session. Press `Ctrl-Space`, then
 `g` to open it for the focused pane's Git worktree. Invoking it from a

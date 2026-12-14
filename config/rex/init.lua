@@ -21,6 +21,7 @@ rex.bind(PREFIX .. "ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind(PREFIX .. "r", "client.config.reload")
 rex.bind(PREFIX .. "ctrl+e", "extrakto")
 rex.bind(PREFIX .. "ctrl+p", "floating_shell_here")
+rex.bind(PREFIX .. "f", "restore_float")
 rex.bind(PREFIX .. "g", "lazygit_float")
 
 rex.bind(PREFIX .. "h", "resize_repeat", { direction = "left" })
