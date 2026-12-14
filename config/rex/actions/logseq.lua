@@ -5,9 +5,13 @@ local graph = "mine"
 local function repo_name(block)
 	local proc = rex.block.call(util.TERMINAL, "process", { block_id = block })
 	local cwd = proc and proc.foreground and proc.foreground.cwd or util.block_cwd(block)
-	if not cwd then return end
+	if not cwd then
+		return
+	end
 	local git = util.check(rex.exec({ "git", "-C", cwd, "rev-parse", "--show-toplevel" }, { timeout = 2 }))
-	if git.ok then return git.stdout:match("([^/]+)\n$") end
+	if git.ok then
+		return git.stdout:match("([^/]+)\n$")
+	end
 end
 
 local function capture(ctx, kind)
@@ -18,12 +22,15 @@ local function capture(ctx, kind)
 		placeholder = "Add to today's journal",
 		confirm = kind == "task" and "Create TODO" or "Save to Logseq",
 	})
-	if reason == "failed" then error(detail or "Could not open quick capture", 0) end
-	if not text or not text:find("%S") then return end
+	if reason == "failed" then
+		error(detail or "Could not open quick capture", 0)
+	end
+	if not text or not text:find("%S") then
+		return
+	end
 
 	local link = repo and ("[[" .. repo .. "]] ") or ""
 	local content = os.date("%H:%M") .. " " .. link .. text
-	-- Omitting the target lets Logseq append to today's journal.
 	local cmd = { logseq, "upsert", kind, "--graph", graph, "--content", content, "--output", "json" }
 	if kind == "task" then
 		table.insert(cmd, "--status")
@@ -41,12 +48,16 @@ rex.action({
 	name = "logseq_capture",
 	title = "Quick Note in Logseq…",
 	keywords = "journal capture note",
-	run = function(ctx) capture(ctx, "block") end,
+	run = function(ctx)
+		capture(ctx, "block")
+	end,
 })
 
 rex.action({
 	name = "logseq_todo",
 	title = "Quick TODO in Logseq…",
 	keywords = "journal capture task",
-	run = function(ctx) capture(ctx, "task") end,
+	run = function(ctx)
+		capture(ctx, "task")
+	end,
 })
