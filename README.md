@@ -174,6 +174,8 @@ The current Rex pane bindings differ from tmux:
 | Open a floating shell                      | Prefix, then `Ctrl-P`        | Prefix, then `Shift-P` through Floax      |
 | Pick a minimized floating window            | Prefix, then `f`             | —                                         |
 | Open or restore floating LazyGit           | Prefix, then `g`             | —                                         |
+| Capture a Logseq journal note              | Prefix, then `Ctrl-N`        | —                                         |
+| Capture a Logseq TODO                      | Prefix, then `Shift-N`       | —                                         |
 | Resume an Atuin agent thread               | Prefix, then `t`             | —                                         |
 | Browse sessions                            | Prefix, then `e` or `Ctrl-F` | Prefix, then `e`, or `f` through SessionX |
 | Reload config                              | Prefix, then `r`             | Prefix, then `r`                          |
@@ -183,6 +185,12 @@ with `h/j/k/l` to resize or `Shift-h/j/k/l` to move. Press `Enter` or `q` to
 leave that mode. New panes, tabs, and floating shells use the focused pane's
 directory. `Cmd-K` clears shell scrollback and redraws the prompt, and
 `Cmd-Backspace` sends `Ctrl-U` to clear the input line.
+
+Press `Ctrl-Space`, then `Ctrl-N` for a note or `Shift-N` for a task with
+TODO status. Both append a timestamped entry to today's journal in the
+`Demo` graph using `~/.local/bin/logseq`. Inside Git, Rex
+adds a page link such as `[[dotfiles]]` from the focused pane's repo.
+Outside Git the note has no repo link. `Esc` or a blank entry cancels.
 
 Press `Ctrl-Space`, then `f` to choose a minimized floating window across
 the current Rex session. The picker shows its tab, directory and process ID

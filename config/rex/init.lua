@@ -1,6 +1,7 @@
 require("actions.panes")
 require("actions.extrakto")
 require("actions.lazygit")
+require("actions.logseq")
 require("actions.threads")
 require("actions.workspace")
 
@@ -24,6 +25,8 @@ rex.bind(PREFIX .. "ctrl+e", "extrakto")
 rex.bind(PREFIX .. "ctrl+p", "floating_shell_here")
 rex.bind(PREFIX .. "f", "restore_float")
 rex.bind(PREFIX .. "g", "lazygit_float")
+rex.bind(PREFIX .. "ctrl+n", "logseq_capture")
+rex.bind(PREFIX .. "shift+n", "logseq_todo")
 rex.bind(PREFIX .. "t", "atuin_threads")
 
 rex.bind(PREFIX .. "h", "resize_repeat", { direction = "left" })
