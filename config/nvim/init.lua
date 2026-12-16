@@ -28,6 +28,7 @@ vim.o.exrc = true
 
 require 'options'
 require 'keymaps'
+require 'dotfiles.markdown_preview'
 
 -- [[ Install `lazy.nvim` plugin manager ]]
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
