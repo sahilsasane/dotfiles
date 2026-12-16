@@ -34,8 +34,13 @@ customCommands:
     command: "~/.local/bin/lgai"
     output: "terminal"
 promptToReturnFromSubprocess: false
+keybinding:
+  universal:
+    # The openFile action runs without a terminal, which leaves Neovim invisible.
+    edit: [e, o]
+    openFile: <disabled>
 os:
+  editInTerminal: true
   edit: 'lg-nvim-edit {{filename}}'
   editAtLine: 'lg-nvim-edit {{filename}} {{line}}'
   editAtLineAndWait: 'nvim +{{line}} {{filename}}'
-  open: 'lg-nvim-edit {{filename}}'
