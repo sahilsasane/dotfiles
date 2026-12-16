@@ -178,6 +178,8 @@ nvim .
 | FFF file picker | `<leader>F` |
 | FFF live grep | `<leader>G` |
 
+Use `Ctrl-Y` for the previous query and `Ctrl-E` for the next. `<leader>sf` and `<leader>sF` share file history. `<leader>sg` and `<leader>sG` share grep history. Both histories stay tied to the directory where you started Neovim, even after `:cd`.
+
 > Add `.ignore` file in project root to exclude folders like `.venv`, `vendor`, `node_modules` from grep.
 
 ### 4. Code navigation
