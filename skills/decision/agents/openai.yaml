@@ -1,0 +1,5 @@
+interface:
+  display_name: "Decision"
+  short_description: "Save one decision and why you made it"
+policy:
+  allow_implicit_invocation: false

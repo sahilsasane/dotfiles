@@ -8,7 +8,9 @@ DATA_HOME="$HOME/.local/share"
 backup_path() {
   local target="$1"
   if [[ -e "$target" && ! -L "$target" ]]; then
-    local backup="${target}.backup.$(date +%Y%m%d%H%M%S)"
+    local backup_dir="${2:-$(dirname "$target")}"
+    local backup="$backup_dir/${target##*/}.backup.$(date +%Y%m%d%H%M%S)"
+    mkdir -p "$backup_dir"
     mv "$target" "$backup"
     echo "Backed up $target -> $backup"
   fi
@@ -18,7 +20,7 @@ link_path() {
   local source="$1"
   local target="$2"
   mkdir -p "$(dirname "$target")"
-  backup_path "$target"
+  backup_path "$target" "${3:-}"
   ln -sfn "$source" "$target"
 }
 
@@ -64,6 +66,14 @@ link_path "$DOTFILES_ROOT/bin/lgai" "$HOME/.local/bin/lgai"
 link_path "$DOTFILES_ROOT/bin/lg-nvim-edit" "$HOME/.local/bin/lg-nvim-edit"
 link_path "$DOTFILES_ROOT/bin/tmx" "$HOME/.local/bin/tmx"
 link_path "$DOTFILES_ROOT/bin/ds" "$HOME/.local/bin/ds"
+
+# Keep backups outside the directories clients scan for skills.
+for client in .claude .codex; do
+  for skill in decision report-writing; do
+    link_path "$DOTFILES_ROOT/skills/$skill" "$HOME/$client/skills/$skill" \
+      "$HOME/$client/skill-backups"
+  done
+done
 
 # Each config/<tool> becomes ~/.config/<tool>, except the tools below that need
 # a real directory.

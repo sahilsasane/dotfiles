@@ -62,10 +62,19 @@ The installer:
   Atuin, Git, Kitty, and Lazygit keep real directories with selected child
   files linked into them.
 - Links `lgai`, `tmx`, and `ds` into `~/.local/bin`.
+- Links two shared skills into `~/.claude/skills/` and `~/.codex/skills/`.
+  - Invoke [decision](skills/decision/SKILL.md) manually with `/decision [topic]`
+    in Claude Code or `$decision [topic]` in Codex. Each use saves one Markdown
+    note in `decisions/` at the repo root. If the folder is missing, the skill
+    asks before creating it.
+  - [report-writing](skills/report-writing/SKILL.md) applies automatically to
+    reports, research notes, leadership summaries, and shared documents.
 - Installs the macOS launch agents from `macos/launchd`.
 
 Existing non-symlink targets are moved to `.backup.<timestamp>` before
-replacement. Existing symlinks are replaced. The four real config directories
+replacement. Skill backups go under `~/.claude/skill-backups/` or
+`~/.codex/skill-backups/` to avoid duplicate entries in the skill pickers.
+Existing symlinks are replaced. The four real config directories
 above retain unrelated files such as Lazygit's `state.yml`.
 
 Finish setup after installation:

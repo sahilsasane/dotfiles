@@ -74,3 +74,5 @@ bin/update-ds
 *.out
 *.pid
 config/zsh/tests/
+
+decisions/**
