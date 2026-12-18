@@ -46,6 +46,21 @@ local function repo(dir)
 	if git and git.ok then return git.stdout end
 end
 
+local function source_reference(source)
+	local label
+	local listed = rex.session.list_blocks({})
+	for _, block in ipairs(listed and listed.blocks or {}) do
+		if block.block_id == source.id then
+			label = block.label
+			break
+		end
+	end
+	if not label or label == "shell" then label = source.proc and source.proc.name or "Terminal" end
+	local dir = source.proc and source.proc.cwd or util.block_cwd(source.id)
+	local location = label .. (dir and (" · " .. dir) or "")
+	return "Source: " .. location:gsub("%c", " ") .. "\n`rex capture -b " .. source.id .. " --trim`"
+end
+
 local function pick_agent(source)
 	local targets, items = {}, {}
 	for _, window in ipairs(check(rex.session.view({})).windows) do
@@ -135,6 +150,7 @@ local function insert(ctx, source, text, current)
 		confirm = target and "Insert citation" or "Copy citation",
 	})
 	if not comment then return end
+	if not current then text = text .. "\n\n" .. source.reference end
 	comment = comment:match("^%s*(.-)%s*$")
 	if comment ~= "" then text = text .. "\n\n" .. comment end
 	if not target then return copy(text) end
@@ -170,7 +186,9 @@ local function register(name, title, current)
 				return
 			end
 			local proc = foreground(id)
-			local source = { id = id, proc = proc, name = "current pane", snapshot = capture("save") }
+			local source = { id = id, proc = proc, name = "current pane" }
+			if not current then source.reference = source_reference(source) end
+			source.snapshot = capture("save")
 			rex.client.queue("pane.copy")
 			local app = proc and agent(proc)
 			if app == "Codex" or app == "Claude Code" then

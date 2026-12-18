@@ -176,12 +176,15 @@ The current Rex pane bindings differ from tmux:
 | Focus a pane                               | `Alt-h/j/k/l`                | Prefix, then `h/j/k/l`                    |
 | Resize a pane                              | Prefix, then `h/j/k/l`       | Prefix, then `Shift-h/j/k/l`              |
 | Move a pane                                | Prefix, then `Shift-h/j/k/l` | No custom directional binding             |
+| Borrow or return a pane                    | Prefix, then `b`             | —                                         |
 | New tab or window in the current directory | Prefix, then `c`             | Prefix, then `c`                          |
 | Zoom pane                                  | Prefix, then `z`             | Prefix, then `z`                          |
 | Open scrollback copy mode                  | Prefix, then `[`             | Prefix, then `[`                          |
 | Open Extrakto                              | Prefix, then `Ctrl-E`        | Prefix, then `Ctrl-E`                     |
 | Open a floating shell                      | Prefix, then `Ctrl-P`        | Prefix, then `Shift-P` through Floax      |
 | Pick a minimized floating window            | Prefix, then `f`             | —                                         |
+| Quote selection to an agent                | Prefix, then `q`             | —                                         |
+| Quote selection in the current pane        | Prefix, then `Shift-Q`       | —                                         |
 | Open or restore floating LazyGit           | Prefix, then `g`             | —                                         |
 | Capture a Logseq journal note              | Prefix, then `Ctrl-N`        | —                                         |
 | Capture a Logseq TODO                      | Prefix, then `Shift-N`       | —                                         |
@@ -189,11 +192,40 @@ The current Rex pane bindings differ from tmux:
 | Browse sessions                            | Prefix, then `e` or `Ctrl-F` | Prefix, then `e`, or `f` through SessionX |
 | Reload config                              | Prefix, then `r`             | Prefix, then `r`                          |
 
-In Rex, the first resize or directional move enters resize mode. Continue
-with `h/j/k/l` to resize or `Shift-h/j/k/l` to move. Press `Enter` or `q` to
-leave that mode. New panes, tabs, and floating shells use the focused pane's
+In Rex, press `Ctrl-Space`, then any of `h/j/k/l` to enter resize mode without
+moving the divider. Each subsequent `h/j/k/l` press resizes by 1% of the split.
+`Shift-h/j/k/l` moves the pane. Using those shifted keys after the prefix
+moves the pane immediately and enters resize mode. Press `Esc`, `Enter` or
+`q` to exit.
+
+New panes, tabs, and floating shells use the focused pane's
 directory. `Cmd-K` clears shell scrollback and redraws the prompt, and
 `Cmd-Backspace` sends `Ctrl-U` to clear the input line.
+
+Press `Ctrl-Space`, then `b` to borrow a tiled terminal from another tab in
+the same Rex session. The picker lists panes in your repo first. `Esc`
+cancels. `Enter` puts the live pane below yours and keeps focus where it
+was. A placeholder saves its spot in the original tab.
+
+Press the same shortcut from either side of the split or from the placeholder
+to put the pane back. Closing the placeholder keeps the pane in its new tab.
+Closing the borrowed pane itself closes it normally, and the Rex watcher
+removes the placeholder.
+
+Run `bgrun make test` in Rex to start a hidden terminal in the current
+directory. The Rex watcher opens that terminal below the launching pane
+on failure or when a program reports `blocked`. Focus stays put. A plain
+prompt that waits for input without reporting its status stays hidden.
+Run `bgrun` by itself or choose **Show Background Job…** to see running
+and finished jobs in this session. Select one to open its original output
+below the current pane. Close the pane when you're done with the output.
+
+Select terminal text and press `Ctrl-Space`, then `q` to draft a quote
+for an agent. The draft includes the source pane, its directory when
+available, a `rex capture` command for that live pane, and your optional
+comment. Review it before sending. If no agent is running, you can copy
+the citation instead. `Shift-Q` after the prefix quotes in place and
+leaves out the source reference.
 
 Press `Ctrl-Space`, then `Ctrl-N` for a note or `Shift-N` for a task with
 TODO status. Both append a timestamped entry to today's journal in the

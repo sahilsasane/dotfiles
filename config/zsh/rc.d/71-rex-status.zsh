@@ -27,24 +27,28 @@ _rex_status_precmd() {
 }
 
 add-zsh-hook preexec _rex_status_preexec
-precmd_functions=(_rex_status_precmd $precmd_functions)
+precmd_functions=(_rex_status_precmd ${precmd_functions:#_rex_status_precmd})
 
-typeset -g _BGRUN_SCRIPT='
-_rex_status_report working "$1"
-( eval "$1" )
-code=$?
-case $code in
-  0) _rex_status_report done "$1" ;;
-  130|148) _rex_status_report idle "$1" ;;
-  *) _rex_status_report error "exit $code: $1" ;;
-esac
-exit $code
-'
+_rex_bgrun_child() {
+  # Keep the launch directory available to Rex after the process exits.
+  printf '\e]7;file://%s\e\\' "$(command jq -nrM --arg dir "$PWD" '$dir | split("/") | map(@uri) | join("/")')"
+  _rex_status_report working "$1"
+  ( eval "$1" )
+  local code=$?
+  case $code in
+    0) _rex_status_report done "$1" ;;
+    130|148) _rex_status_report idle "$1" ;;
+    *) _rex_status_report error "exit $code: $1" ;;
+  esac
+  return $code
+}
 
 bgrun() {
-  (( $# )) || { print -u2 'usage: bgrun COMMAND...'; return 2 }
+  if (( ! $# )); then
+    rex do --timeout 5m -s "$REX_BLOCK" -b "$REX_BLOCK" bgrun
+    return
+  fi
   local cmd
   (( $# == 1 )) && cmd=$1 || cmd=${(j: :)${(q)@}}
-  rex run --split=below --keep-open --focus=false --ratio 30 --cwd "$PWD" --label "${cmd[1,40]}" \
-    --shell=none -- zsh -ic "$_BGRUN_SCRIPT" bgrun "$cmd" >/dev/null
+  rex do -s "$REX_BLOCK" -b "$REX_BLOCK" bgrun "command=$cmd" "cwd=$PWD" "label=${cmd[1,40]}"
 }

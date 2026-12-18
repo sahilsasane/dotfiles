@@ -1,3 +1,5 @@
+local bgrun = require("bgrun")
+local borrow = require("borrow")
 local HOME = os.getenv("HOME")
 local STATE = HOME .. "/.cache/rex-watch-labels.json"
 
@@ -52,6 +54,18 @@ end
 local function is_default_label(window)
 	return window.label == "Window " .. window.window_id:sub(-8)
 end
+
+rex.on("block_closed", borrow.on_close)
+
+rex.on("terminal.child_exited", function(ctx, ev)
+	if ev.exit_code ~= 0 and ev.exit_code ~= 130 and ev.exit_code ~= 148 then
+		bgrun.show(ctx.block_id)
+	end
+end)
+
+rex.on("terminal.program_status_changed", function(ctx, ev)
+	if ev.record and ev.record.state == "blocked" then bgrun.show(ctx.block_id) end
+end)
 
 rex.on("terminal.pwd_changed", function(ctx, ev)
 	for _, window in ipairs(rex.session.view({}).windows or {}) do

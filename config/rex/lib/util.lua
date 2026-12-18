@@ -35,7 +35,9 @@ function M.block_cwd(block_id)
 	if type(url) ~= "string" then
 		return nil
 	end
-	return (url:gsub("^file://[^/]*", ""))
+	return (url:gsub("^file://[^/]*", ""):gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end))
 end
 
 return M

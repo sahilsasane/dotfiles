@@ -91,16 +91,6 @@ rex.action({
 })
 
 rex.action({
-	name = "resize_repeat",
-	title = "Resize Pane and Keep Resizing",
-	args = { direction = "string" },
-	run = function(ctx, args)
-		rex.client.queue("pane.resize", { direction = args.direction, amount = 7 })
-		rex.client.queue("client.mode.enter", { name = "resize" })
-	end,
-})
-
-rex.action({
 	name = "move_repeat",
 	title = "Move Pane and Keep Rearranging",
 	args = { direction = "string" },
