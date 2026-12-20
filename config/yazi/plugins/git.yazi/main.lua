@@ -4,9 +4,9 @@ local WINDOWS = ya.target_family() == "windows"
 
 ---@enum CODES
 local CODES = {
-	unknown = 100, -- status cannot/not yet determined
-	excluded = 99, -- ignored directory
-	ignored = 7, -- ignored file
+	unknown = 100,
+	excluded = 99,
+	ignored = 7,
 	untracked = 6,
 	unstaged = 5,
 	staged = 4,

@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Open a file from lazygit. Inside nvim's LazyGit float ($NVIM set) it asks that
-# nvim to quit lazygit and open the file (see config/nvim/lua/plugins/git.lua).
-# Otherwise it starts a new nvim.
 set -euo pipefail
 
 file=${1:?usage: lg-nvim-edit FILE [LINE]}

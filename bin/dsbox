@@ -1,31 +1,22 @@
 #!/usr/bin/env perl
-# Redraw dataos-ctl tables as rounded boxes.
-#
-# Handles every table style the CLI prints (pkg/ui/table_writer.go):
-#   ASCII   ( | - + )  rs ls / rs get / runtime / depot / lakehouse
-#   Unicode ( │ ─ ┼ )  operate get-tenants, user, forge, collation ...
-#   row separators between rows, footers, cells wrapped onto several lines.
-# Also handles refresh mode (-r): the CLI redraws through pterm's Area, which
-# starts each frame with ESC[1G ESC[2K; each frame replaces the previous box.
 use strict; use warnings; use utf8;
 use IO::Select;
 use Encode qw(decode);
 binmode STDOUT, ':utf8';
 $| = 1;
 
-my $B = "\e[38;2;147;153;178m";   # border (catppuccin overlay2)
-my $H = "\e[1;38;2;137;180;250m"; # header (catppuccin blue, bold)
-my $D = "\e[38;2;205;214;244m";   # body (catppuccin text)
+my $B = "\e[38;2;147;153;178m";
+my $H = "\e[1;38;2;137;180;250m";
+my $D = "\e[38;2;205;214;244m";
 my $R = "\e[0m";
 
 my $FRAME = qr/\e\[1G\e\[2K(?:\e\[1A\e\[2K)*/;
 my $tty = -t STDOUT;
-my ($frame, $shown, $dirty) = ('', 0, 0); # frame bytes, lines on screen, unshown data
+my ($frame, $shown, $dirty) = ('', 0, 0);
 
 my $sel = IO::Select->new(\*STDIN);
 my $buf = '';
 while (1) {
-    # Idle for 150ms means the CLI finished writing a frame: show it now.
     if ($tty && !$sel->can_read(0.15)) { flush(); $sel->can_read }
     my $n = sysread STDIN, my $chunk, 65536;
     last unless $n;
@@ -34,10 +25,9 @@ while (1) {
         my ($pre, $post) = ($`, $');
         $frame .= $pre;
         $dirty = 1 if $pre ne '';
-        flush();                  # the next frame replaces this one on screen
+        flush();
         ($frame, $buf) = ('', $post);
     }
-    # Keep a trailing ESC fragment until the rest of the sequence arrives.
     my $len = length $frame;
     if ($buf =~ /(\e[\[\d;]*)\z/) { $frame .= $`; $buf = $1 } else { $frame .= $buf; $buf = '' }
     $dirty = 1 if length $frame > $len;
