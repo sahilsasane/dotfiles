@@ -1,15 +1,13 @@
-// --- CONFIGURATION ---
-const float DURATION = 0.4; // total animation time
-const float TRAIL_SIZE = 0.9; // 0.0 = all corners move together. 1.0 = max smear (leading corners jump instantly)
-const float THRESHOLD_MIN_DISTANCE = 2.0; // min distance to show trail (units of cursor height)
-const float BLUR = 1.0; // blur size in pixels (for antialiasing)
-const float TRAIL_THICKNESS = 1.0;  // 1.0 = full cursor height, 0.0 = zero height, >1.0 = funky aah
+const float DURATION = 0.4;
+const float TRAIL_SIZE = 0.9;
+const float THRESHOLD_MIN_DISTANCE = 2.0;
+const float BLUR = 1.0;
+const float TRAIL_THICKNESS = 1.0;
 const float TRAIL_THICKNESS_X = 0.9;
 
-const float FADE_ENABLED = 0.5; // 1.0 to enable fade gradient along the trail, 0.0 to disable
-const float FADE_EXPONENT = 0.4; // exponent for fade gradient along the trail
+const float FADE_ENABLED = 0.5;
+const float FADE_EXPONENT = 0.4;
 
-// --- CONSTANTS for easing functions ---
 const float PI = 3.14159265359;
 const float C1_BACK = 1.70158;
 const float C2_BACK = C1_BACK * 1.525;
@@ -18,7 +16,6 @@ const float C4_ELASTIC = (2.0 * PI) / 3.0;
 const float C5_ELASTIC = (2.0 * PI) / 4.5;
 const float SPRING_STIFFNESS = 9.0;
 const float SPRING_DAMPING = 0.9;
-// EaseOutCirc
 float ease(float x) {
     float remaining = x - 1.0;
     return sqrt(max(0.0, 1.0 - remaining * remaining));
@@ -58,7 +55,6 @@ vec2 normalize(vec2 value, float isPosition) {
 }
 
 float antialising(float distance, float blurAmount) {
-  // Axis-aligned movement has no blur; smoothstep with equal edges is undefined.
   if (blurAmount <= 0.0) return distance <= 0.0 ? 1.0 : 0.0;
   return 1. - smoothstep(0., normalize(vec2(blurAmount, blurAmount), 0.).x, distance);
 }
@@ -66,7 +62,6 @@ float antialising(float distance, float blurAmount) {
 float getDurationFromDot(float dot_val, float DURATION_LEAD, float DURATION_SIDE, float DURATION_TRAIL) {
     float isLead = step(0.5, dot_val);
     float isSide = step(-0.5, dot_val) * (1.0 - isLead);
-    
     float duration = mix(DURATION_TRAIL, DURATION_SIDE, isSide);
     duration = mix(duration, DURATION_LEAD, isLead);
     return duration;
@@ -99,7 +94,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
     if (dot(moveVec, moveVec) > minDist * minDist) {
         if (all(lessThanEqual(abs(vu - centerCC), halfSizeCC))) return;
 
-        // Eased corners stay within the endpoint rectangles; include the blur fringe.
         vec2 thickness = vec2(TRAIL_THICKNESS_X, TRAIL_THICKNESS);
         vec2 padding = vec2(2.0 * max(BLUR, 0.0) / iResolution.y);
         vec2 boundsMin = min(centerCC - halfSizeCC * thickness, centerCP - halfSizeCP * thickness) - padding;
@@ -183,14 +177,14 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
 
         float sdfTrail = getSdfConvexQuad(vu, v_tl, v_tr, v_br, v_bl);
 
-        vec4 trail = iCurrentCursorColor; // match the cursor, like kitty's cursor_trail_color none
+        vec4 trail = iCurrentCursorColor;
         
         float effectiveBlur = BLUR;
         if (BLUR < 2.5) {
-          float isDiagonal = abs(s.x) * abs(s.y); // 1.0 if diagonal, 0.0 if H/V
+          float isDiagonal = abs(s.x) * abs(s.y);
           effectiveBlur = mix(0.0, BLUR, isDiagonal);
         }
-        float shapeAlpha = antialising(sdfTrail, effectiveBlur); // shape mask
+        float shapeAlpha = antialising(sdfTrail, effectiveBlur);
 
         if (FADE_ENABLED > 0.5) {
             vec2 fragVec = vu - centerCP;

@@ -1,10 +1,7 @@
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set({ 'i', 'c' }, '<M-BS>', '<C-w>', { desc = 'Delete previous word' })
 
-if vim.env.TERM_PROGRAM == 'rex' then
-  -- Rex forwards Cmd+Delete as Ctrl+U.
-  vim.keymap.set('i', '<C-u>', '<C-\\><C-o>"_d0', { desc = 'Delete to beginning of line' })
-end
+if vim.env.TERM_PROGRAM == 'rex' then vim.keymap.set('i', '<C-u>', '<C-\\><C-o>"_d0', { desc = 'Delete to beginning of line' }) end
 
 vim.diagnostic.config {
   update_in_insert = false,
@@ -47,8 +44,6 @@ vim.keymap.set('n', '<C-i>', '<C-i>zz', { desc = 'Jump forwared in the list and 
 vim.keymap.set('n', '<leader>p', '"+p', { desc = 'Paste from system clipboard' })
 vim.keymap.set('v', '<leader>p', '"+p', { desc = 'Paste from system clipboard' })
 
--- Copy "path:12-20" for the selected lines (or "path:12" for the cursor line),
--- to point an agent at them. The path is relative to Neovim's working directory.
 local function copy_line_reference()
   local first, last = vim.fn.line 'v', vim.fn.line '.'
   if first > last then
@@ -74,7 +69,6 @@ vim.keymap.set('v', '<A-J>', "<Esc><Cmd>'<,'>move '>+1<CR>gv=gv", { desc = 'Move
 vim.keymap.set('v', '<A-K>', "<Esc><Cmd>'<,'>move '<-2<CR>gv=gv", { desc = 'Move selection up' })
 vim.keymap.set('v', '<leader>d', '"_d', { desc = 'Delete without overwriting register' })
 
--- Window navigation
 vim.keymap.set('n', '<leader>h', '<C-w>h', { desc = 'Focus left window' })
 vim.keymap.set('n', '<leader>l', '<C-w>l', { desc = 'Focus right window' })
 vim.keymap.set('n', '<leader>j', '<C-w>j', { desc = 'Focus lower window' })

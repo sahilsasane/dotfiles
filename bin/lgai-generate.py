@@ -1,20 +1,15 @@
-#!/usr/bin/env python3
-"""Run aichat and append response usage and USD cost to the dotfiles ledger."""
-
-from datetime import datetime, timezone
-from decimal import Decimal
 import fcntl
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
 from tempfile import TemporaryDirectory
-
 
 PRICING_URL = "https://developers.openai.com/api/docs/pricing"
 PRICING_CHECKED = "2026-11-11"
-# GPT-6 Luna USD per million tokens: input, cached input, output.
 LUNA_RATES = tuple(Decimal(value) for value in ("0.10", "0.01", "0.50"))
 TIER_MULTIPLIERS = {
     "default": Decimal(1),
@@ -70,7 +65,7 @@ def record_responses(response_log, cost_file, repository):
             continue
         response = json.loads(line.split(marker, 1)[1])
         entry = {
-            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
             "repository": str(repository),
             "response_id": response.get("id"),
             "model": response.get("model"),
@@ -83,9 +78,15 @@ def record_responses(response_log, cost_file, repository):
             ledger.write(json.dumps(entry) + "\n")
         recorded += 1
         if entry["cost_usd"] is None:
-            print("lgai: usage saved, but no cost or supported pricing was available.", file=sys.stderr)
+            print(
+                "lgai: usage saved, but no cost or supported pricing was available.",
+                file=sys.stderr,
+            )
         else:
-            print(f"lgai: ${entry['cost_usd']:.8f} USD ({entry['cost_source']})", file=sys.stderr)
+            print(
+                f"lgai: ${entry['cost_usd']:.8f} USD ({entry['cost_source']})",
+                file=sys.stderr,
+            )
     return recorded
 
 
@@ -98,13 +99,13 @@ def generate(prompt, cost_file, repository):
             AICHAT_LOG_FILTER="aichat::client::openai",
             AICHAT_LOG_PATH=str(response_log),
         )
-        # Non-streaming gives us one complete usage object. Only OpenAI response
-        # logs are enabled; the temporary raw response is deleted after recording.
         result = subprocess.run(["aichat", "--no-stream", prompt], env=env)
         try:
             recorded = record_responses(response_log, cost_file, repository)
             if result.returncode == 0 and recorded == 0:
-                print("lgai: no API usage found; cost was not recorded.", file=sys.stderr)
+                print(
+                    "lgai: no API usage found; cost was not recorded.", file=sys.stderr
+                )
         except (OSError, ValueError, ArithmeticError) as error:
             print(f"lgai: could not record cost: {error}", file=sys.stderr)
         return result.returncode
@@ -112,5 +113,7 @@ def generate(prompt, cost_file, repository):
 
 if __name__ == "__main__":
     ledger = Path(__file__).resolve().parents[1] / ".lgai-costs.jsonl"
-    repository = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+    repository = subprocess.check_output(
+        ["git", "rev-parse", "--show-toplevel"], text=True
+    ).strip()
     sys.exit(generate(sys.argv[1], ledger, repository))

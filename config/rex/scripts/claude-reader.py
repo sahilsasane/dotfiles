@@ -16,7 +16,9 @@ from uuid import UUID
 def threads(*args):
     output = subprocess.check_output(
         ["atuin", "threads", *args, "--style", "json"],
-        stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=15,
+        stdin=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        timeout=15,
     )
     return json.loads(output)
 
@@ -30,11 +32,14 @@ def load(session_id):
 
 
 def stamp(timestamp):
-    return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone().strftime("%b %d · %H:%M")
+    return (
+        datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        .astimezone()
+        .strftime("%b %d · %H:%M")
+    )
 
 
 def fenced(text):
-    # Tool output frequently contains Markdown, including nested code blocks.
     longest = max((len(run) for run in re.findall(r"`+", text)), default=0)
     fence = "`" * max(3, longest + 1)
     return f"{fence}\n{text}\n{fence}"
@@ -52,7 +57,9 @@ def tool_page(calls, results):
         if result:
             failed = result.get("is_error", False)
             failures += int(failed)
-            lines.extend(["**Error**" if failed else "**Result**", fenced(result["content"])])
+            lines.extend(
+                ["**Error**" if failed else "**Result**", fenced(result["content"])]
+            )
         else:
             lines.append("_No result recorded yet._")
     summary = ", ".join(f"{name} ×{n}" if n > 1 else name for name, n in counts.items())
@@ -64,7 +71,8 @@ def tool_page(calls, results):
 def render(messages):
     results = {
         part["tool_use_id"]: part
-        for message in messages for part in message["content"]
+        for message in messages
+        for part in message["content"]
         if part["type"] == "tool_result"
     }
     lines = ["# Claude Code"]
@@ -91,14 +99,15 @@ def render(messages):
                 if calls:
                     yield flush_tools()
                 speaker = "You" if role == "user" else "Claude"
-                lines.extend([f"## {speaker} · {stamp(message['timestamp'])}", part["text"]])
+                lines.extend(
+                    [f"## {speaker} · {stamp(message['timestamp'])}", part["text"]]
+                )
     if calls:
         yield flush_tools()
     yield "session.md", "\n\n".join(lines) + "\n"
 
 
 def publish(folder, doc, previous):
-    # Replace changed files atomically. md-viewer watches session.md for updates.
     for name, content in render(doc["messages"]):
         if previous.get(name) == hash(content):
             continue
@@ -119,15 +128,16 @@ def follow(folder, session_id):
                 return viewer.wait(timeout=4)
             except subprocess.TimeoutExpired:
                 pass
-            # Poll lightweight metadata. Only fetch the transcript on a change.
             try:
-                recent = threads("list", "--since", session["updated_at"], "--limit", "32")
+                recent = threads(
+                    "list", "--since", session["updated_at"], "--limit", "32"
+                )
                 for row in recent:
                     if row["atuin_id"] == session["atuin_id"] and row != session:
                         session = publish(folder, load(session_id), previous)
                         break
             except (subprocess.SubprocessError, ValueError):
-                continue  # Keep the last good snapshot during a capture outage.
+                continue
     finally:
         if viewer.poll() is None:
             viewer.terminate()
@@ -148,4 +158,6 @@ if __name__ == "__main__":
     except FileNotFoundError as exc:
         sys.exit(f"Claude reader could not find {exc.filename}")
     except (subprocess.SubprocessError, ValueError, KeyError):
-        sys.exit("Could not read this Claude Code session from Atuin. Try Browse Agent Sessions.")
+        sys.exit(
+            "Could not read this Claude Code session from Atuin. Try Browse Agent Sessions."
+        )

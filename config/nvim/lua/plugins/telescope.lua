@@ -201,8 +201,6 @@ return {
       vim.api.nvim_set_hl(0, 'TelescopeGitStatusRenamed', { fg = '#C678DD' })
       vim.api.nvim_set_hl(0, 'TelescopeGitStatusUntracked', { fg = '#56B6C2' })
 
-      -- Keep generated/dependency directories out even when `no_ignore = true`.
-      -- Match directory boundaries so files such as `.env.example` remain searchable.
       local always_ignore_directory_patterns = {
         '^%.venv/',
         '/%.venv/',
@@ -300,15 +298,10 @@ return {
       )
       vim.keymap.set('n', '<leader>ss', builtin.lsp_document_symbols, { desc = '[S]earch document [S]ymbols' })
       vim.keymap.set('n', '<leader>sS', builtin.lsp_dynamic_workspace_symbols, { desc = '[S]earch workspace [S]ymbols' })
-      vim.keymap.set(
-        'n',
-        '<leader>sm',
-        function()
-          local root = current_project_root()
-          builtin.marks { entry_maker = function(item) return project_relative_mark_entry(item, root) end }
-        end,
-        { desc = '[S]earch project [M]arks' }
-      )
+      vim.keymap.set('n', '<leader>sm', function()
+        local root = current_project_root()
+        builtin.marks { entry_maker = function(item) return project_relative_mark_entry(item, root) end }
+      end, { desc = '[S]earch project [M]arks' })
       vim.keymap.set('n', '<leader>sM', function() builtin.marks { entry_maker = project_relative_mark_entry } end, { desc = '[S]earch all [M]arks' })
       vim.keymap.set('n', '<leader>sp', builtin.builtin, { desc = '[S]earch Telescope [P]ickers' })
       vim.keymap.set({ 'n', 'v' }, '<leader>sw', builtin.grep_string, { desc = '[S]earch current [W]ord' })

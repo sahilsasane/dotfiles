@@ -60,7 +60,6 @@ local function open(event)
       return
     end
 
-    -- The buffer may have been deleted, renamed or reopened while Rex was starting.
     if previews[buf] ~= preview then
       close_block(id)
     else

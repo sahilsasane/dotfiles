@@ -1,9 +1,6 @@
 local function setup_image_preview(_, opts)
   require('image').setup(opts)
 
-  -- ImageMagick's SVG delegate does not resolve currentColor. Keep the source
-  -- SVG reusable by the web app, but give image.nvim a terminal-colored copy
-  -- when it rasterizes an SVG for Kitty.
   local processor = require('image/processors').get_processor(opts.processor)
   local original_transform = processor.transform
   local preview_dir = vim.fn.stdpath 'cache' .. '/image.nvim-svg'

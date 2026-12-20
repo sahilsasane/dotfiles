@@ -52,13 +52,16 @@ local function float_item(window, layer)
 		names[#names + 1] = name
 	end
 	local tab = window.label or "Untitled tab"
-	if dir then dir = dir:gsub("^" .. os.getenv("HOME") .. "/", "~/") end
+	if dir then
+		dir = dir:gsub("^" .. os.getenv("HOME") .. "/", "~/")
+	end
 	return {
 		id = layer.layer_id,
 		title = table.concat(names, " + "),
 		subtitle = dir and (tab .. "  ·  " .. dir) or tab,
 		detail = pid and ("PID " .. pid) or layer.layer_id:sub(-8),
-	}, lazygit
+	},
+		lazygit
 end
 
 rex.action({
@@ -79,9 +82,12 @@ rex.action({
 			placeholder = "Filter minimized windows",
 			items = items,
 		})
-		if reason == "failed" then error(detail or "Could not open the window picker", 0) end
-		if not id then return end
-		-- LazyGit uses its label to return focus on q or Esc.
+		if reason == "failed" then
+			error(detail or "Could not open the window picker", 0)
+		end
+		if not id then
+			return
+		end
 		if lazygit[id] and ctx.block_id then
 			check(rex.session.set_block_label({ block_id = lazygit[id], label = "LazyGit:" .. ctx.block_id }))
 		end

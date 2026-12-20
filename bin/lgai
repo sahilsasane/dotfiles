@@ -35,8 +35,6 @@ format_commit_message() {
   wrap_body "${body}"
 }
 
-# Wrap the body at 72 columns. Each "- " bullet wraps on its own with a
-# two-space hanging indent; `fmt` would merge consecutive bullets into one line.
 wrap_body() {
   printf '%s\n' "$1" | awk -v width=72 '
     function flush() {

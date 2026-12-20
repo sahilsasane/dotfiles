@@ -15,7 +15,6 @@ if rex_resume_token then
       if session == '' then return end
 
       local argv = vim.tbl_map(vim.base64.encode, { 'nvim', '-S', session })
-      -- The terminal owns the TUI process, which is the parent of this process.
       local body = ('pid=%d:time=%d:argv=%s'):format(vim.uv.os_getppid(), os.time(), table.concat(argv, ','))
       local mac = vim.fn.sha256(body .. ':' .. rex_resume_token)
       io.stderr:write('\27]7577;', body, ':mac=', mac, '\27\\')
@@ -23,14 +22,12 @@ if rex_resume_token then
   })
 end
 
--- Allow trusted project-local .nvim.lua files to set project preferences.
 vim.o.exrc = true
 
 require 'options'
 require 'keymaps'
 require 'dotfiles.markdown_preview'
 
--- [[ Install `lazy.nvim` plugin manager ]]
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
@@ -62,5 +59,3 @@ require('lazy').setup({ { import = 'plugins' } }, { ---@diagnostic disable-line:
     },
   },
 })
-
--- vim: ts=2 sts=2 sw=2 et

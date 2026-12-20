@@ -41,10 +41,6 @@ return {
     dependencies = { 'nvim-lua/plenary.nvim' },
     cmd = { 'LazyGit', 'LazyGitConfig', 'LazyGitCurrentFile', 'LazyGitFilter', 'LazyGitFilterCurrentFile' },
     init = function()
-      -- bin/lg-nvim-edit calls _G.dotfiles_lazygit_open from inside the LazyGit float.
-      -- lazygit is suspended while that command runs and discards input typed then, so
-      -- the quit key is retried until lazygit exits, and the file opens in the exit
-      -- callback once the float has closed.
       local pending
       vim.g.lazygit_on_exit_callback = function()
         if not pending then return end

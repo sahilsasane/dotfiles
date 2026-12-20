@@ -1,6 +1,3 @@
--- Local override for telescope-live-grep-args until upstream stops calling
--- deprecated `vim.tbl_flatten` on Neovim 0.11+.
-
 local prompt_parser = require 'telescope-live-grep-args.prompt_parser'
 
 local finders = require 'telescope.finders'
@@ -44,9 +41,7 @@ local function live_grep_args(opts)
   end
 
   local function cmd_generator(prompt)
-    if not prompt or prompt == '' then
-      return nil
-    end
+    if not prompt or prompt == '' then return nil end
 
     local args = tbl_clone(opts.vimgrep_arguments)
     local prompt_parts = prompt_parser.parse(prompt, opts.auto_quoting)
