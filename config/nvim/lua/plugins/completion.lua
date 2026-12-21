@@ -1,7 +1,22 @@
 return {
   {
     'saghen/blink.cmp',
-    event = 'VimEnter',
+    event = { 'InsertEnter', 'CmdlineEnter' },
+    cmd = { 'BlinkCmp', 'LuaSnipListAvailable', 'LuaSnipUnlinkCurrent' },
+    config = function(_, opts)
+      local cmp = require 'blink.cmp'
+      local tick = vim.b.changedtick
+      cmp.setup(opts)
+      -- Blink installs its listeners on the next tick. Catch input already queued on first use.
+      vim.schedule(function()
+        local mode = vim.fn.mode()
+        if mode == 'c' and vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() ~= '' then
+          cmp.show()
+        elseif mode == 'i' and vim.b.changedtick ~= tick then
+          cmp.show()
+        end
+      end)
+    end,
     version = '1.*',
     dependencies = {
       {

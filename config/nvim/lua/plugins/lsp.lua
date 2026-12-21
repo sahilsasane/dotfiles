@@ -1,3 +1,5 @@
+local tools = require 'dotfiles.tools'
+
 return {
   {
     'smjonas/inc-rename.nvim',
@@ -17,16 +19,22 @@ return {
 
   {
     'neovim/nvim-lspconfig',
+    ft = tools.lsp_filetypes,
+    init = function() vim.cmd [[cnoreabbrev <expr> dls (getcmdtype() ==# ':' && getcmdline() ==# 'dls') ? 'Dls' : 'dls']] end,
+    keys = { { '<leader>tw', desc = 'LSP: [T]oggle diagnostics globally' } },
+    cmd = {
+      'LspInfo',
+      'LspLog',
+      'LspStart',
+      'LspRestart',
+      'LspStop',
+      'Dls',
+      'InlayHintsToggle',
+      'InlayHintsEnable',
+      'InlayHintsDisable',
+      'Fidget',
+    },
     dependencies = {
-      {
-        'mason-org/mason.nvim',
-        ---@module 'mason.settings'
-        ---@type MasonSettings
-        ---@diagnostic disable-next-line: missing-fields
-        opts = {},
-      },
-      'mason-org/mason-lspconfig.nvim',
-      'WhoIsSethDaniel/mason-tool-installer.nvim',
       {
         'j-hui/fidget.nvim',
         opts = {
@@ -176,7 +184,6 @@ return {
           root_dir = vim.fs.root(0, { '.git' }) or vim.fn.getcwd(),
         }
       end, { desc = 'Attach DataOS LSP to this YAML buffer' })
-      vim.cmd [[cnoreabbrev <expr> dls (getcmdtype() ==# ':' && getcmdline() ==# 'dls') ? 'Dls' : 'dls']]
 
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('dotfiles-lsp-attach', { clear = true }),
@@ -241,12 +248,8 @@ return {
       })
 
       ---@type table<string, vim.lsp.Config>
-      local python_servers = {
+      local overrides = {
         ty = { root_dir = python.root_dir_for 'ty' },
-      }
-
-      local servers = {
-        docker_language_server = {},
         gopls = {
           settings = {
             gopls = {
@@ -256,10 +259,6 @@ return {
             },
           },
         },
-        ty = python_servers.ty,
-        ts_ls = {},
-        eslint = {},
-        taplo = {},
         rust_analyzer = {
           settings = {
             ['rust-analyzer'] = {
@@ -292,82 +291,10 @@ return {
         },
       }
 
-      local tools = {
-        'ruff',
-        'stylua',
-        'prettierd',
-      }
-
-      local ensure_installed = vim.tbl_keys(servers or {})
-      vim.list_extend(ensure_installed, tools)
-
-      require('mason-tool-installer').setup {
-        ensure_installed = ensure_installed,
-        integrations = { ['mason-nvim-dap'] = false },
-      }
-
-      for name, server in pairs(servers) do
-        vim.lsp.config(name, server)
-        vim.lsp.enable(name)
+      for name, config in pairs(overrides) do
+        vim.lsp.config(name, config)
       end
+      vim.lsp.enable(tools.servers)
     end,
-  },
-
-  {
-    'stevearc/conform.nvim',
-    event = { 'BufWritePre' },
-    cmd = { 'ConformInfo' },
-    keys = {
-      {
-        '<leader>f',
-        function() require('conform').format { async = true, lsp_format = 'fallback' } end,
-        mode = '',
-        desc = '[F]ormat buffer',
-      },
-    },
-    ---@module 'conform'
-    ---@type conform.setupOpts
-    opts = {
-      notify_on_error = false,
-      formatters = {
-        jq_jsonl = {
-          command = 'jq',
-          args = { '-M', '-c', '.' },
-        },
-      },
-      format_on_save = function(bufnr)
-        if vim.b[bufnr].conform_skip_format_once then
-          vim.b[bufnr].conform_skip_format_once = nil
-          return
-        end
-
-        local disable_filetypes = { c = true, cpp = true }
-        if disable_filetypes[vim.bo[bufnr].filetype] then
-          return nil
-        else
-          return {
-            timeout_ms = 2000,
-            lsp_format = 'fallback',
-          }
-        end
-      end,
-      formatters_by_ft = {
-        rust = { 'rustfmt' },
-        toml = { 'taplo' },
-        lua = { 'stylua' },
-        python = { 'ruff_organize_imports', 'ruff_fix', 'ruff_format' },
-        go = { 'goimports', 'gofmt' },
-        javascript = { 'prettierd', stop_after_first = true },
-        javascriptreact = { 'prettierd', stop_after_first = true },
-        typescript = { 'prettierd', stop_after_first = true },
-        typescriptreact = { 'prettierd', stop_after_first = true },
-        json = { 'prettierd', stop_after_first = true },
-        jsonl = { 'jq_jsonl' },
-        css = { 'prettierd', stop_after_first = true },
-        scss = { 'prettierd', stop_after_first = true },
-        html = { 'prettierd', stop_after_first = true },
-        markdown = { 'prettierd', stop_after_first = true },
-      },
-    },
   },
 }

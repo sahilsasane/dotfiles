@@ -21,9 +21,6 @@ bindkey -M viins '^Y' autosuggest-accept
 bindkey -M emacs '^]' autosuggest-clear
 bindkey -M viins '^]' autosuggest-clear
 
-source <("$HOME/.dataos/v2/bin/dataos-ctl" completion zsh)
-compdef _dataos-ctl ds
-
 eval "$(zoxide init zsh)"
 
 unsetopt SHARE_HISTORY

@@ -80,8 +80,12 @@ above retain unrelated files such as Lazygit's `state.yml`.
 Finish setup after installation:
 
 1. Start a new login shell with `exec zsh -l`.
-2. Open `nvim` so lazy.nvim installs plugins. Mason installs the configured
-   language servers and tools. `config/nvim/lazy-lock.json` pins plugin revisions.
+2. Open `nvim` and wait for lazy.nvim to install plugins. Run
+   `:MasonToolsInstallSync` to install all configured tools immediately.
+   Otherwise, the first supported file triggers an automatic install check.
+   [tools.lua](config/nvim/lua/dotfiles/tools.lua) lists the language servers,
+   their filetypes and the extra Mason tools. `config/nvim/lazy-lock.json`
+   pins plugin revisions.
 3. Start tmux and press `Ctrl-Space`, then `Shift-I` to install the remaining
    plugins through TPM. These include Resurrect, Continuum, Floax, and SessionX.
 4. Create `~/.zshrc.local` if the machine needs overrides. Use

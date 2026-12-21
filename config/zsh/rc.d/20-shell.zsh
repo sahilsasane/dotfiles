@@ -13,13 +13,27 @@ fi
 export HOMEBREW_NO_ENV_HINTS=1
 export MANPAGER='col -b | bat --style=plain --language=man --color=always'
 
-export OPENAI_API_KEY="$(security find-generic-password -a "$USER" -s openai_api_key -w 2>/dev/null)"
-export HF_TOKEN="$(security find-generic-password -a "$USER" -s hf_token -w 2>/dev/null)"
-export WIZ_CLIENT_ID="$(security find-generic-password -a "$USER" -s wiz_client_id -w 2>/dev/null)"
-export WIZ_CLIENT_SECRET="$(security find-generic-password -a "$USER" -s wiz_client_secret -w 2>/dev/null)"
-export OPENROUTER_API_KEY="$(security find-generic-password -a "$USER" -s openrouter_api_key -w 2>/dev/null)"
-export RUNPOD_VLLM_KEY="$(security find-generic-password -a "$USER" -s runpod_vllm_key -w 2>/dev/null)"
-export RUNPOD_API_KEY="$(security find-generic-password -a "$USER" -s runpod_api_key -w 2>/dev/null)"
+() {
+  emulate -L zsh
+  unsetopt xtrace
+  local service fd
+  local -A pipes
+
+  for service in openai_api_key hf_token wiz_client_id wiz_client_secret \
+                 openrouter_api_key runpod_vllm_key runpod_api_key; do
+    if exec {fd}< <(/usr/bin/security find-generic-password -a "$USER" -s "$service" -w 2>/dev/null); then
+      pipes[$service]=$fd
+    else
+      typeset -gx "${(U)service}="
+    fi
+  done
+
+  for service fd in "${(@kv)pipes}"; do
+    typeset -gx "${(U)service}=$(</dev/fd/$fd)"
+    exec {fd}<&-
+  done
+}
+
 export OPENAI_MODEL="${OPENAI_MODEL:-gpt-6-luna}"
 export TER_MODEL_ID="BAAI/bge-small-en-v1.5"
 export GRANTEE_ID="sahilsasanetmdcio"
