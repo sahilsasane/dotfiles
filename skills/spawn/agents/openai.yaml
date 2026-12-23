@@ -1,0 +1,5 @@
+interface:
+  display_name: "Spawn"
+  short_description: "Start Claude or Codex in a Rex pane and get its answer"
+policy:
+  allow_implicit_invocation: true

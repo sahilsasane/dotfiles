@@ -62,11 +62,14 @@ The installer:
   Atuin, Git, Kitty, and Lazygit keep real directories with selected child
   files linked into them.
 - Links `lgai`, `tmx`, and `ds` into `~/.local/bin`.
-- Links two shared skills into `~/.claude/skills/` and `~/.codex/skills/`.
+- Links three shared skills into `~/.claude/skills/` and `~/.codex/skills/`.
   - Invoke [decision](skills/decision/SKILL.md) manually with `/decision [topic]`
     in Claude Code or `$decision [topic]` in Codex. Each use saves one Markdown
     note in `decisions/` at the repo root. If the folder is missing, the skill
     asks before creating it.
+  - [spawn](skills/spawn/SKILL.md) applies when you ask Claude Code to start
+    Codex, or Codex to start Claude Code. The agent opens in a Rex pane on the
+    right, and its answer returns to the session that started it.
   - [report-writing](skills/report-writing/SKILL.md) applies automatically to
     reports, research notes, leadership summaries, and shared documents.
 - Installs the macOS launch agents from `macos/launchd`.

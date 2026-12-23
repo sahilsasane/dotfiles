@@ -69,7 +69,7 @@ link_path "$DOTFILES_ROOT/bin/ds" "$HOME/.local/bin/ds"
 
 # Keep backups outside the directories clients scan for skills.
 for client in .claude .codex; do
-  for skill in decision report-writing; do
+  for skill in decision report-writing spawn; do
     link_path "$DOTFILES_ROOT/skills/$skill" "$HOME/$client/skills/$skill" \
       "$HOME/$client/skill-backups"
   done
