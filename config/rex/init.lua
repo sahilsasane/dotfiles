@@ -3,10 +3,13 @@ require("actions.bgrun")
 require("actions.borrow")
 require("actions.citations")
 require("actions.extrakto")
+require("actions.flash")
 require("actions.lazygit")
 require("actions.logseq")
 require("actions.threads")
 require("actions.workspace")
+
+rex.plugin({ name = "flash", module = "flash" })
 
 rex.set("resume.trust.nvim", {
 	command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/sessions") },
@@ -25,6 +28,8 @@ rex.bind("alt+l", "pane.focus", { direction = "right" })
 rex.bind(PREFIX .. "ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind(PREFIX .. "r", "client.config.reload")
 rex.bind(PREFIX .. "ctrl+e", "extrakto")
+rex.bind(PREFIX .. "s", "flash")
+rex.bind("copy/s", "flash", { copy_mode = true })
 rex.bind(PREFIX .. "ctrl+p", "floating_shell_here")
 rex.bind(PREFIX .. "f", "restore_float")
 rex.bind(PREFIX .. "b", "borrow_pane")
